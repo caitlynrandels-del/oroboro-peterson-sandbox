@@ -1,0 +1,174 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Oroboro 3-D mesh addendum, 2026-11-28</title><style>@page { size: Letter; margin: 0.65in 0.6in 0.7in 0.6in;
+  @bottom-center { content: counter(page); font: 9pt "Source Sans 3", sans-serif; color:#777; }
+  @top-right { content: "Oroboro state summary · speculative modeling only"; font: 8pt "Source Sans 3", sans-serif; color:#999; } }
+@page :first { @bottom-center { content: none } @top-right { content: none } }
+html { font-family: "Source Serif Pro", Georgia, serif; font-size: 10.4pt; line-height: 1.45; color:#1d2430; }
+body { margin:0; }
+h1,h2,h3,h4 { font-family: "Source Sans 3","Inter",sans-serif; color:#16324f; line-height:1.2; break-after: avoid; }
+h2 { font-size: 16pt; border-bottom: 2px solid #c9d6e3; padding-bottom: 4px; margin-top: 1.4em; }
+h3 { font-size: 12.8pt; margin-top: 1.4em; }
+h2.notoc { break-before: avoid; border:none; font-size:14pt }
+p, li { orphans:3; widows:3; }
+a { color:#1f5f99; text-decoration:none; }
+.titlepage { height: 9.1in; display:flex; flex-direction:column; justify-content:center; break-after: page; }
+.titlepage .kicker { font-family:"Source Sans 3",sans-serif; letter-spacing:.12em; text-transform:uppercase; color:#5a7896; font-size:10pt; margin:0 }
+h1.title { font-size: 34pt; margin: .2em 0 .3em; color:#0f2a45; border:none }
+.subtitle { font-size: 13pt; color:#33475b; max-width: 6.2in }
+.meta { font-family:"Source Sans 3",sans-serif; font-size: 11pt; margin-top: 1.4em; }
+.status { margin-top: 2em; border-left: 5px solid #b5553c; background:#fbf1ec; padding: .7em 1em; font-size:10pt }
+.toc { break-after: page; } .toc ol { line-height:1.8 } .toc ul { line-height:1.5; font-size:9.5pt; color:#555 }
+.summary { border-radius:6px; padding: .6em 1.1em .4em; margin: 1em 0; break-inside: auto; }
+.summary h3 { margin-top:.3em }
+.summary.everyone { background:#eef6ef; border:1px solid #b9d8bf }
+.summary.specialist { background:#eef2f8; border:1px solid #c3cfe0; font-size:9.8pt }
+.inshort { background:#fff7e0; border:1px solid #ead9a4; border-left:5px solid #d9a826; border-radius:4px; padding:.55em .95em; margin: .8em 0 1em; font-family:"Source Sans 3",sans-serif; font-size:10.4pt; break-inside: avoid; }
+.inshort p { margin:.35em 0 } .inshort ul { margin:.3em 0 .3em 1.1em; padding:0 }
+.disclaimer { font-family:"Source Sans 3",sans-serif; font-size:9pt; color:#7a3b2a; background:#fbf1ec; padding:.4em .8em; border-radius:3px; margin:.6em 0 }
+table { border-collapse: collapse; width:100%; margin: .8em 0 1em; font-family:"Source Sans 3",sans-serif; font-size: 8pt; break-inside: auto; }
+th { background:#16324f; color:#fff; text-align:left; padding:4px 6px; font-weight:600 }
+td { padding: 3.5px 6px; border-bottom: 1px solid #dde3ea; vertical-align: top }
+tr:nth-child(even) td { background:#f6f8fb }
+tr { break-inside: avoid; }
+img { display:block; max-width:100%; margin: .6em auto .2em; break-inside: avoid; }
+img.half { max-width: 72%; } img.tall { max-width: 78%; }
+p:has(> img) { break-inside: avoid; break-after: avoid; margin-bottom:0 }
+.caption { font-family:"Source Sans 3",sans-serif; font-size: 8.8pt; color:#4b5a69; margin: .2em .3in 1.1em; text-align:center; }
+.flow { font-family:"Source Sans 3",sans-serif; font-size:8.6pt; line-height:2.3; text-align:center; margin: 1em 0 .2em; color:#16324f }
+.flow span { display:inline-block; border:1px solid #9fb4ca; background:#eef3f9; border-radius:4px; padding: 1px 7px; line-height:1.25; margin: 2px 1px; text-align:center; vertical-align: middle }
+.flow small { display:block; color:#5b6f84; font-size:7.3pt }
+code { font-family:"Source Code Pro",monospace; font-size: 8.6pt; background:#f1f3f6; padding:0 2px; border-radius:2px }
+.glossary p { margin: .35em 0; font-size: 9.8pt }
+.endnote { margin-top:2em; font-size:9pt; color:#666; text-align:center; font-family:"Source Sans 3",sans-serif }
+h2.pb { break-before: page; }
+img.wide { max-width: 100%; } 
+td code, th code { font-size: 7.4pt; }
+.small { font-size: 8.6pt; color:#444 }
+
+table:has(th:nth-child(7)) th:nth-child(1){width:12%} table:has(th:nth-child(7)) th:nth-child(2){width:7%} table:has(th:nth-child(7)) th:nth-child(3){width:27%} table:has(th:nth-child(7)) th:nth-child(4){width:19%}
+table:has(th:nth-child(7)) th:nth-child(5){width:18%} table:has(th:nth-child(7)) th:nth-child(6){width:11%} table:has(th:nth-child(7)) th:nth-child(7){width:7%}
+table:has(th:nth-child(6)):not(:has(th:nth-child(7))) th:nth-child(1){width:10%} table:has(th:nth-child(6)):not(:has(th:nth-child(7))) th:nth-child(4){width:38%} table:has(th:nth-child(6)):not(:has(th:nth-child(7))) th:nth-child(5){width:26%} table:has(th:nth-child(6)):not(:has(th:nth-child(7))) th:nth-child(6){width:8%}
+table { table-layout: fixed; word-wrap: break-word; overflow-wrap: anywhere; }
+figure{break-inside:avoid;margin:0 0 .6em} figure img{margin:.3em auto}
+</style><base href="file:///workspace/oroboro-research/state_summary/"></head><body><div class="titlepage"><p class="kicker">Oroboro · 3-D mesh addendum · 28 November 2026</p><h1 class="title">The NaCl polarity mesh in 3-D: what her code defines, and what the full loop shows on a rock-salt lattice</h1>
+<p class="meta">Addendum to Oroboro_State_Summary_2026-11-28.pdf (section 11 there) · task PW-28 · prepared for Caitlyn Randels</p>
+<div class="status"><b>Status.</b> Speculative structural modeling only. <b>No conclusion about guilt or innocence</b>, no forensic or medical judgment, no case numbers simulated. The lattice geometry is an explicit addition of mine because her code defines none. Nothing was pushed to GitHub and nothing was sent.</div></div>
+
+<h2>1. 3-D mesh pass: the NaCl polarity mesh as a rock-salt lattice (addendum, 28 Nov 2026)</h2>
+<p><strong>Why this section exists.</strong> The first consolidation ran the claims through the hub with her NaCl polarity mesh as a <em>graph</em> but did not place anything in 3-D. This section checks what her code defines, builds an explicit 3-D version, runs it through the full recursive loop, and compares it with passes 1 and 2. Speculative structural modeling only; <strong>no conclusion about guilt or innocence</strong>, no forensic or medical judgment, no case numbers simulated.</p>
+<p><strong>(1) What her code says the mesh is.</strong> In every file I found, the mesh is a <strong>charge-signed graph with no coordinates</strong>:</p>
+<ul>
+<li><code>Oroboro/consciousness-mapping/nacl_polarity_mesh.py</code> (85 lines; identical copy in <code>oroboro-relay</code>): <code>IonicOrigin</code> Na = +1, Cl = −1, weight ∞; <code>Edge</code> with <code>opposite_charge</code>; <code>process_polarities</code> locks an edge only if its two charges have opposite sign; <code>apply_levy</code> sets weight 0.999 (or 0.25); <code>consensus()</code> returns the locked edges; <code>flip_all()</code> + <code>re_stabilize()</code> is delta reconciliation. Its demo has four nodes and three edges, one of which (Na0–Na1, same charge) stays open.</li>
+<li><code>metastasis_native/oro_mesh.py</code> (the version the hub calls): <code>PolarityMesh</code> with Genesis as the root, BFS two-colouring from Genesis, locked / frustrated edges, <code>inversion_holds</code>; plus the <strong>dream-catcher niche</strong> (hoop, hub, spokes), whose 3-cycles create frustrated spokes. This is topology only.</li>
+<li><code>NaCl_Polarity_Mesh_Research_Note.md</code>: "Invert entire lattice and restabilize" and "lattice" as a word for the signed graph; <code>Oroboro-Unified-System/README.md</code> line 40: "Ionic-lattice consensus". Neither defines positions or axes.</li>
+<li><code>magnetic_launch_case_study/scripts/run_dreamcatcher_weave.py</code> and <code>Dreamcatcher_Weave_FollowOn.md</code>: a <strong>2-D image-plane</strong> weave, stated there as "a 2-D reading … not a new 3-D shell computation".</li>
+<li>Other places that have 3-D but are <strong>not the mesh</strong>: <code>sky-ari-ai/sky-ari-OASIS-ULTIMATE/OroboroSalienceEngine_*.cs</code> (Vector3 salience for scene anchors) and the <code>Orroboro-Wildfire-Sim-3D-Spatial-</code> repo (3-D visualization). No lattice or coordinates in <code>oro_native.py</code>, <code>integrated_pass.py</code>, <code>oroboro-core.js</code> or <code>Oroboro-Unified-System</code>.</li>
+</ul>
+<p><strong>Did pass 1 and pass 2 use it in 3-D? No.</strong> Both used her unchanged <code>PolarityMesh</code> as a 2-D graph (pass 1: 84 nodes, 118 edges; pass 2: 100 nodes, 236 edges, where the added colocated_space / colocated_time edges are neutral and carry no charge). Map position and time were overlay labels, not mesh geometry. That is the gap you pointed out, and it was real.</p>
+<p><strong>(2) How the 3-D pass is built (my explicit addition, labelled).</strong> Because her code has no geometry, I added the smallest definition consistent with "NaCl" and "Genesis = Na":</p>
+<ul>
+<li><strong>Lattice:</strong> integer sites (i, j, k) of a cubic rock-salt lattice; a nearest-neighbour bond joins two occupied sites and <strong>requires opposite charge</strong> (her <code>opposite_charge</code> rule). Checked: her unchanged BFS on a full cubic lattice gives the NaCl checkerboard with 0 frustrated edges. Genesis stays an extra Na ion bonded to site (0,0,0).</li>
+<li><strong>Axes (hers had none, so these are mine):</strong> x = east, y = north, in 2-km cells from 37.845° N, 122.405° W (Berkeley Marina / Point Isabel / Albany Bulb / Brooks Island from <code>maps/geo_measurements.json</code>, approximate; Conner's recovery site is direction-only); <strong>z = ordinal time window w1…w8</strong> (the eight windows of the overlay timeline; ordinal, not linear time). Map anchors sit on the floor (z = −1); timeline anchors on a time spine at i = −3; non-spatial claims (court rulings, expert opinions) in a labelled <strong>document band</strong> at i = −2 (y by domain); Modesto items (warehouse, residence) in an off-scale east column. One placement choice added for this pass only: the cement-debris claim <code>T.cement</code> is placed at the residence column.</li>
+<li><strong>Polarity:</strong> each claim's charge is the charge her own BFS assigns it (support / counter-claim sides alternate as her mesh dictates: contradict edges are polar, support edges are not). Lattice bonds are a new edge type, <code>lattice</code>, weight 0.4 in the glue.</li>
+<li><strong>Embedding L1 (parity-matched):</strong> each node goes to the nearest free site whose rock-salt parity equals its charge. This moves 73 of 100 nodes by a mean of 0.92 cells (max 2) just to satisfy parity: positions are therefore <strong>± 2 cells (≈ 4 km) of the sourced position</strong>, which is within the uncertainty already stated on the map.</li>
+<li><strong>Embedding L2 (natural):</strong> each node goes to its nearest free site and charge is whatever the claims dictate. This deliberately shows what happens when the geometry and the claim sides disagree. Its frustration is <strong>rule-driven</strong>, not evidence.</li>
+<li><strong>Full loop:</strong> every hub component is run from her code every iteration over all nodes, to convergence (limit-cycle detection, periods 2–40), for L1 and L2, each warm- and cold-started.</li>
+<li><strong>Frustration, three ways.</strong> (i) her BFS frustrated edges (order-dependent); (ii) <strong>Toulouse loop parity</strong> on the signed graph, order-independent: a loop is frustrated iff the product of its signs is −1 (support = same charge, +; contradict and lattice bonds = opposite, −), simple cycles of length ≤ 6, classified pure-lattice / pure-claim / mixed; (iii) a <strong>frustration index upper bound</strong> (fewest relations that would have to be flipped), by simulated annealing, 8 restarts. <strong>Consensus clusters</strong> = connected groups of locked polar edges.</li>
+</ul>
+<figure><img src='peterson_pass/maps/fig_3d_L1_views.png' class='wide' alt='3-D mesh views'><figcaption class='caption'>3-D figure 1 · <code>/workspace/oroboro-research/state_summary/peterson_pass/maps/fig_3d_L1_views.png</code>. Embedding L1 in four views (isometric; top = map; side east–time; side north–time). Orange = Na site (+1), blue = Cl site (−1); red = contradict edges, green = support edges, magenta = frustrated claim edge, gray = lattice bond. Axes are labelled in the figure; the Bay base map (Census TIGER water, schematic scale) is the floor. Positions approximate; time is ordinal.</figcaption></figure>
+
+<p><strong>(3) What the 3-D pass shows.</strong></p>
+<table>
+<thead>
+<tr>
+<th>quantity</th>
+<th>pass 1 (2-D graph)</th>
+<th>pass 2 (2-D, overlays)</th>
+<th><strong>3-D L1</strong> (parity-matched)</th>
+<th><strong>3-D L2</strong> (natural)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>iterations; end state (warm start)</td>
+<td>40; limit cycle, period 10</td>
+<td>17; limit cycle, period 4</td>
+<td>25; limit cycle, period 8</td>
+<td>14; limit cycle, period 2</td>
+</tr>
+<tr>
+<td>Oasis gates commit / buffer / recycle (warm)</td>
+<td>17 / 65 / 2</td>
+<td>15 / 83 / 2</td>
+<td>14 / 84 / 2</td>
+<td>16 / 82 / 2</td>
+</tr>
+<tr>
+<td>same, cold start</td>
+<td>—</td>
+<td>—</td>
+<td>16 / 82 / 2 (period 10)</td>
+<td>20 / 79 / 1 (period 2)</td>
+</tr>
+<tr>
+<td>her BFS frustrated edges</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>37 (34 new vs pass 2, none resolved)</td>
+</tr>
+<tr>
+<td>lattice bonds (occupied pairs at distance 1)</td>
+<td>—</td>
+<td>—</td>
+<td>68</td>
+<td>118</td>
+</tr>
+<tr>
+<td>frustrated loops, length ≤ 6 (Toulouse)</td>
+<td>2 of 17</td>
+<td>2 of 17</td>
+<td>4 of 334</td>
+<td>168 of 432</td>
+</tr>
+<tr>
+<td>frustration index, upper bound</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>22</td>
+</tr>
+<tr>
+<td>consensus clusters (largest)</td>
+<td>28 (26)</td>
+<td>44 (26)</td>
+<td>23 (77)</td>
+<td>5 (90)</td>
+</tr>
+<tr>
+<td>Levy-weight rank correlation vs pass 2</td>
+<td>—</td>
+<td>1</td>
+<td>0.85 (cold 0.85)</td>
+<td>0.83 (cold 0.85)</td>
+</tr>
+<tr>
+<td>gate changes vs pass 2 (warm)</td>
+<td>—</td>
+<td>—</td>
+<td>1: P.claim12 commit→buffer</td>
+<td>1: D.order_feagin buffer→commit</td>
+</tr>
+</tbody>
+</table>
+<p><em>(Loop counts: a short loop that merely passes through an already-frustrated core is counted as its own frustrated loop; the frustration index counts independent frustration.)</em></p>
+<p><strong>Consensus.</strong> With the lattice in, locked polar edges now also include lattice bonds, so previously separate consensus groups fuse: in L1 there are 23 clusters with one giant of 77 nodes (pass 2: 44 clusters, giant 26); in L2, 5 clusters with a giant of 90. Read this structurally: <em>adjacency in space-time under the rock-salt rule links items into one locked group</em>; it is not agreement between sources.</p>
+<p><strong>Frustrated edges and loops.</strong> Under L1 the perfect lattice has <strong>no frustrated plaquettes</strong>: all 13 unit plaquettes (pure-lattice loops) are balanced, as expected for rock salt. The frustrated structure is exactly the two cores from passes 1 and 2, now <strong>located in 3-D</strong>: (a) a 2-cycle between the trial-side <code>T.cheng</code> and <code>P.feagin15</code> (the 2015 petition's partly consistent scenario), which share the <strong>same map cell by their anchors</strong> (not through displacement) and are <strong>one time window apart</strong> (w6 and w7), with the support and contradict relations running in parallel between them (an odd count of opposition); (b) the 3-cycle among <code>T.cement</code>, <code>T.cement_workbench</code> and <code>T.cement_trailer</code>, which all sit in the off-scale <strong>Modesto column</strong> (x = 6–7, y = 1–2; the cement-debris claim in w6, the workbench and trailer claims in w8), related as support, support, contradict (an odd count of opposition). Two further 6-cycles pass through the cement 3-cycle and a lattice bond and are therefore also frustrated; they add no independent frustration (index stays 2). <strong>New frustration from the 3-D geometry in L1: none. Resolved by it: none.</strong> The geometry does not repair a contradiction; opposite-charge neighbours cannot "resolve" a claim.</p>
+<p><strong>Spatial co-location (L1).</strong> Of 27 contradict pairs, 12 are lattice-adjacent, 15 share a time window and 3 share a map column across time (mean Manhattan distance 4.0 cells). Of 40 support pairs, 1 is adjacent and 1 shares a column (mean distance 6.2). That asymmetry is <strong>built in by the parity rule</strong> (opposite sides sit on opposite sublattices, so they can touch; same-side items cannot): it shows the geometry is consistent with her polarity rule, not that places or times corroborate anything.</p>
+<p><strong>L2 (natural placement).</strong> With sites chosen by place and time rather than by charge, 37 BFS-frustrated edges (6 contradict, 15 support, 16 lattice), 168 of 432 short loops frustrated, index ≤ 22. Nothing here is a finding about the case: it is the <strong>tension between rock-salt alternation and where the claims happen to sit</strong> (e.g. two same-side statements that are neighbours in space-time cannot both bond). It is reported so the contrast with L1 is visible.</p>
+<figure><img src='peterson_pass/maps/fig_3d_L2_frustration.png' class='wide' alt='L1 vs L2'><figcaption class='caption'>3-D figure 2 · <code>/workspace/oroboro-research/state_summary/peterson_pass/maps/fig_3d_L2_frustration.png</code>. Same view, two embeddings. Left: L1, two frustrated claim edges, no frustrated lattice bond. Right: L2 natural placement; magenta = frustrated claim edges, red dashed = frustrated lattice bonds. L2 frustration is rule-driven.</figcaption></figure>
+
+<figure><img src='peterson_pass/maps/fig_3d_frustrated_loops.png' class='wide' alt='Frustrated loops'><figcaption class='caption'>3-D figure 3 · <code>/workspace/oroboro-research/state_summary/peterson_pass/maps/fig_3d_frustrated_loops.png</code>. The two independent frustrated loops in L1, each labelled with its lattice site (x, y, window). Green = support, red = contradict. A loop is frustrated when no ± assignment can satisfy every relation around it.</figcaption></figure>
+
+<p><strong>(4) Plain-language summary.</strong> Her mesh code is a signed graph: it has no places and no distances, only +/− charges and a rule that opposite charges lock. Passes 1 and 2 used it that way. This pass gives the same rule a 3-D body (a rock-salt lattice with map position and time as axes) and runs the whole hub on it to convergence. Result: the <strong>same two frustrated knots</strong> (the Cheng/Feagin-2015 partial agreement, and the cement-debris trio) appear, now with a location; the geometry creates <strong>no new frustration</strong> when charges are respected and <strong>resolves none</strong>; adjacency fuses the consensus groups into one large locked cluster; and when geometry and claim sides are forced to disagree (L2) the lattice shows heavy, rule-driven frustration. The hub's behaviour (limit cycles, a few commits, most items buffered) is close to pass 2 (rank correlation ≈ 0.85).</p>
+<p><strong>Limits.</strong> (i) The lattice, axes and <code>lattice</code> edge type are my additions, not in her code; (ii) positions are approximate (±2 cells in L1) and z is ordinal; (iii) BFS frustration depends on traversal order, so loop parity and the index bound are given alongside; (iv) the Oasis features are labelled glue, and warm and cold starts reach different limit cycles (different gates and top cluster), reported as structural sensitivity; (v) nothing here weighs evidence, and no number is a probability.</p>
+<p><strong>Files.</strong> <code>peterson_pass/mesh3d.py</code>, <code>analyze3d.py</code>, <code>make_3d_figs.py</code>, <code>peterson_3d_result.json</code>, <code>peterson_3d_analysis.json</code>; edited <code>peterson_pass.py</code> (<code>lattice</code> option; defaults unchanged); figures in <code>peterson_pass/maps/fig_3d_*.png</code>.</p></body></html>
