@@ -1,0 +1,2954 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Oroboro Peterson path trace on 3-D topography, 2026-11-28</title><style>@page { size: Letter; margin: 0.65in 0.6in 0.7in 0.6in;
+  @bottom-center { content: counter(page); font: 9pt "Source Sans 3", sans-serif; color:#777; }
+  @top-right { content: "Oroboro state summary · speculative modeling only"; font: 8pt "Source Sans 3", sans-serif; color:#999; } }
+@page :first { @bottom-center { content: none } @top-right { content: none } }
+html { font-family: "Source Serif Pro", Georgia, serif; font-size: 10.4pt; line-height: 1.45; color:#1d2430; }
+body { margin:0; }
+h1,h2,h3,h4 { font-family: "Source Sans 3","Inter",sans-serif; color:#16324f; line-height:1.2; break-after: avoid; }
+h2 { font-size: 16pt; border-bottom: 2px solid #c9d6e3; padding-bottom: 4px; margin-top: 1.4em; }
+h3 { font-size: 12.8pt; margin-top: 1.4em; }
+h2.notoc { break-before: avoid; border:none; font-size:14pt }
+p, li { orphans:3; widows:3; }
+a { color:#1f5f99; text-decoration:none; }
+.titlepage { height: 9.1in; display:flex; flex-direction:column; justify-content:center; break-after: page; }
+.titlepage .kicker { font-family:"Source Sans 3",sans-serif; letter-spacing:.12em; text-transform:uppercase; color:#5a7896; font-size:10pt; margin:0 }
+h1.title { font-size: 34pt; margin: .2em 0 .3em; color:#0f2a45; border:none }
+.subtitle { font-size: 13pt; color:#33475b; max-width: 6.2in }
+.meta { font-family:"Source Sans 3",sans-serif; font-size: 11pt; margin-top: 1.4em; }
+.status { margin-top: 2em; border-left: 5px solid #b5553c; background:#fbf1ec; padding: .7em 1em; font-size:10pt }
+.toc { break-after: page; } .toc ol { line-height:1.8 } .toc ul { line-height:1.5; font-size:9.5pt; color:#555 }
+.summary { border-radius:6px; padding: .6em 1.1em .4em; margin: 1em 0; break-inside: auto; }
+.summary h3 { margin-top:.3em }
+.summary.everyone { background:#eef6ef; border:1px solid #b9d8bf }
+.summary.specialist { background:#eef2f8; border:1px solid #c3cfe0; font-size:9.8pt }
+.inshort { background:#fff7e0; border:1px solid #ead9a4; border-left:5px solid #d9a826; border-radius:4px; padding:.55em .95em; margin: .8em 0 1em; font-family:"Source Sans 3",sans-serif; font-size:10.4pt; break-inside: avoid; }
+.inshort p { margin:.35em 0 } .inshort ul { margin:.3em 0 .3em 1.1em; padding:0 }
+.disclaimer { font-family:"Source Sans 3",sans-serif; font-size:9pt; color:#7a3b2a; background:#fbf1ec; padding:.4em .8em; border-radius:3px; margin:.6em 0 }
+table { border-collapse: collapse; width:100%; margin: .8em 0 1em; font-family:"Source Sans 3",sans-serif; font-size: 8pt; break-inside: auto; }
+th { background:#16324f; color:#fff; text-align:left; padding:4px 6px; font-weight:600 }
+td { padding: 3.5px 6px; border-bottom: 1px solid #dde3ea; vertical-align: top }
+tr:nth-child(even) td { background:#f6f8fb }
+tr { break-inside: avoid; }
+img { display:block; max-width:100%; margin: .6em auto .2em; break-inside: avoid; }
+img.half { max-width: 72%; } img.tall { max-width: 78%; }
+p:has(> img) { break-inside: avoid; break-after: avoid; margin-bottom:0 }
+.caption { font-family:"Source Sans 3",sans-serif; font-size: 8.8pt; color:#4b5a69; margin: .2em .3in 1.1em; text-align:center; }
+.flow { font-family:"Source Sans 3",sans-serif; font-size:8.6pt; line-height:2.3; text-align:center; margin: 1em 0 .2em; color:#16324f }
+.flow span { display:inline-block; border:1px solid #9fb4ca; background:#eef3f9; border-radius:4px; padding: 1px 7px; line-height:1.25; margin: 2px 1px; text-align:center; vertical-align: middle }
+.flow small { display:block; color:#5b6f84; font-size:7.3pt }
+code { font-family:"Source Code Pro",monospace; font-size: 8.6pt; background:#f1f3f6; padding:0 2px; border-radius:2px }
+.glossary p { margin: .35em 0; font-size: 9.8pt }
+.endnote { margin-top:2em; font-size:9pt; color:#666; text-align:center; font-family:"Source Sans 3",sans-serif }
+h2.pb { break-before: page; }
+img.wide { max-width: 100%; } 
+td code, th code { font-size: 7.4pt; }
+.small { font-size: 8.6pt; color:#444 }
+
+table:has(th:nth-child(7)) th:nth-child(1){width:12%} table:has(th:nth-child(7)) th:nth-child(2){width:7%} table:has(th:nth-child(7)) th:nth-child(3){width:27%} table:has(th:nth-child(7)) th:nth-child(4){width:19%}
+table:has(th:nth-child(7)) th:nth-child(5){width:18%} table:has(th:nth-child(7)) th:nth-child(6){width:11%} table:has(th:nth-child(7)) th:nth-child(7){width:7%}
+table:has(th:nth-child(6)):not(:has(th:nth-child(7))) th:nth-child(1){width:10%} table:has(th:nth-child(6)):not(:has(th:nth-child(7))) th:nth-child(4){width:38%} table:has(th:nth-child(6)):not(:has(th:nth-child(7))) th:nth-child(5){width:26%} table:has(th:nth-child(6)):not(:has(th:nth-child(7))) th:nth-child(6){width:8%}
+table { table-layout: fixed; word-wrap: break-word; overflow-wrap: anywhere; }
+figure{break-inside:avoid;margin:0 0 .6em} figure img{margin:.3em auto}
+
+@page { @top-right { content: "Oroboro path trace on 3-D topography · speculative, no verdict"; font: 8pt "Source Sans 3", sans-serif; color:#999; } }
+.tw-samp th:nth-child(1){width:13%!important} .tw-samp th:nth-child(2){width:27%!important} .tw-samp th:nth-child(3){width:20%!important} .tw-samp th:nth-child(4){width:9%!important} .tw-samp th:nth-child(5){width:11%!important} .tw-samp th:nth-child(6){width:9%!important} .tw-samp th:nth-child(7){width:11%!important}
+.tw-hub th { width:auto!important } .tw-hub th:nth-child(1){width:12%!important} .tw-hub table { font-size:7.2pt }
+</style><base href="file:///workspace/oroboro-research/state_summary/"></head><body><div class="titlepage"><p class="kicker">Oroboro · path trace on 3-D topography · 28 November 2026</p><h1 class="title">The Peterson material through the Oroboro hub: armchair path tracing on real topo-bathymetry</h1>
+<p class="subtitle">Genesis origin ledger, Nexus recombination, Transcriber chronicles, Oasis admission, the NaCl polarity mesh on a rock-salt lattice laid over the real Bay floor, and the recursive isolate → reduce → process → reconcile → recombine loop, rerun with every place set on NOAA / USGS elevation data.</p>
+<p class="meta">Prepared for Caitlyn Randels · task PW-28 (t115u) · box time Nov 28, 2026 (America/Denver) · companion to Oroboro_State_Summary_2026-11-28.pdf and Oroboro_3D_Mesh_Addendum_2026-11-28.pdf (both kept)</p>
+<div class="status"><b>Status.</b> Armchair path tracing and speculative structural modeling only. <b>No conclusion about guilt or innocence</b>, no forensic or medical judgment, and no drift or current is computed. Places are set where a public source names them; paths are schematic readings of source descriptions; heights and depths are <b>sampled from real DEMs</b>, never synthesized. No case numbers were simulated. Nothing was pushed to GitHub or sent to anyone.</div></div>
+
+<h2 class="notoc">Contents</h2>
+<ol>
+<li>Hub glossary: how each component reads the Peterson material</li>
+<li>Genesis origin ledger: sources, flags, and the fact-check register</li>
+<li>Ledger entries: trial evidence, Amber Frey phone items, boat / trailer / vehicles, tarp / cover, later scientific claims and Nexus dispositions</li>
+<li>Delta reconciliation register: the polar (contradict) edges the mesh holds open</li>
+<li>Path-trace stage: places set on real 3-D topo-bathymetry (DEM sources, sampled values, paths)</li>
+<li>Overlay stage: the composite map and timeline the paths ride on</li>
+<li>Recursive loop rerun with topo-placed coordinates: pass 1, overlay pass 2</li>
+<li>NaCl polarity mesh in 3-D on the terrain: L1T (z = time) and L3D (z = depth band)</li>
+<li>Path-trace reading: how the components move and recombine the evidence in space</li>
+<li>What changed versus the previous runs</li>
+<li>Limits, flags, open items, and file paths</li>
+</ol>
+<h2 class="pb">1. Hub glossary: how each component reads the Peterson material</h2>
+<p>Everything below is said in the hub's own terms. Each line gives the component as her code defines it, and what it does to this material.</p>
+<table>
+<thead>
+<tr>
+<th>hub term</th>
+<th>what it is in her code</th>
+<th>what it does here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Genesis origin ledger</strong></td>
+<td>Genesis = Na (+1), weight ∞, root tag "I am the OG avatar"; mirrors every node</td>
+<td>each claim enters as a ledger entry with its first public source, origin date and verified short excerpt; Genesis seeds polarity components (44 in pass 2)</td>
+</tr>
+<tr>
+<td><strong>Nexus register / archive / telemeter / recombine</strong></td>
+<td>registry of parts; telemetry archive; recombines parts into a whole</td>
+<td>registers every ledger entry and overlay anchor (101 entries in pass 2), archives one telemetry row per loop turn, recombines clusters after each isolate</td>
+</tr>
+<tr>
+<td><strong>Transcriber chronicles / Dictator stream</strong></td>
+<td>Dictator turns the stream into text by kind; Transcriber writes chronicles and an anonymous (critical) log</td>
+<td>one chronicle per loop turn (17 in pass 2); the critical-kind anonymous log stayed empty (0)</td>
+</tr>
+<tr>
+<td><strong>Levy weight / toll</strong></td>
+<td>LevyLedger: weight and toll per item; EMA feeds the damper; salience propagates over agree edges</td>
+<td>sets each entry's weight; neutral co-location edges (space, time, topo, lattice) carry weight 0.4, support 1.0</td>
+</tr>
+<tr>
+<td><strong>Oasis admit / buffer / recycle</strong></td>
+<td>salience gate, threshold 0.65</td>
+<td>admits (commits), buffers (holds in the Sponge) or recycles each entry every turn; buffered is not rejected</td>
+</tr>
+<tr>
+<td><strong>NaCl polarity mesh lock / frustrated edges</strong></td>
+<td>BFS 2-colouring from Genesis; an edge locks iff its endpoints carry opposite charge; odd loops stay frustrated</td>
+<td>contradict edges and lattice bonds must lock across charge; support runs through a mediator; the frustrated knots are where no consistent ± exists</td>
+</tr>
+<tr>
+<td><strong>Delta reconciliation</strong></td>
+<td>invert the whole lattice and re-stabilize; inversion must hold</td>
+<td>the knots survive inversion (inversion holds: True); no contradiction is ever marked resolved</td>
+</tr>
+<tr>
+<td><strong>Damper / homeostasis</strong></td>
+<td>pressure raises the admission threshold; rest load 40</td>
+<td>pressure never rose (max 0.000): the material never overloaded the hub</td>
+</tr>
+<tr>
+<td><strong>Sponge</strong></td>
+<td>SpongeCompartment, capacity 50, hard cap 100</td>
+<td>holds the buffered entries (83 at the end of pass 2)</td>
+</tr>
+<tr>
+<td><strong>Recursive loop</strong></td>
+<td>relay OroboroPipeline: isolate → reduce → process → reconcile → recombine</td>
+<td>every component runs every turn on all entries until the state repeats (limit cycle)</td>
+</tr>
+<tr>
+<td><strong>PrinciplesGate / AdaptOrDie</strong></td>
+<td>score rules, veto, proofread / niche-failure adaptation</td>
+<td>ran, never fired (0 modifications, 0 vetoes); AdaptOrDie has no analogue for text claims</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What is mine, not hers (labelled glue).</strong> The Oasis feature definitions (novelty = chronological rank, coherence, tension), the <code>colocated_space / time / topo</code> and <code>lattice</code> edge types, the rock-salt lattice geometry and its axes, and the schematic paths. Her code defines no coordinates; I add them and say so wherever they appear.</p>
+<figure><img src='peterson_pass/maps/fig_hub_structure.png' class='wide' alt='Hub structure map'><figcaption class='caption'>Hub structure map · <code>/workspace/oroboro-research/state_summary/peterson_pass/maps/fig_hub_structure.png</code>. Data flow through the hub and the recursive loop; counts are from pass 1 (Run A).</figcaption></figure>
+
+<h2 class="pb">2. Genesis origin ledger: sources, flags, and the fact-check register</h2>
+<p><strong>Ledger state before this run.</strong> No earlier Oroboro-on-Peterson synthesis exists in Caitlyn's chats, files, Drive or repos (checked earlier this session: transcripts, box files, Drive, GitHub code search; details in the state summary, section 1). Every entry below is new work from public sources.</p>
+<p><strong>Ledger sources.</strong> Primary: Cal. Supreme Court opinion <em>People v. Peterson</em> (Aug 24, 2020), Judge Hill's Order of Apr 27, 2026 (OCR'd), Exh. 1 (Doubilet), Exh. 3 (Feagin). Secondary, flagged wherever used: DA fact sheet and release, LAIP release, news, and advocacy-hosted copies of exhibits and transcripts. 84 claim entries, 83 with a verified short excerpt. Terrain sources are listed in section 5.</p>
+<p><strong>Fact-check register.</strong> These are places where a common paraphrase differs from what the ledger sources say. Each row is a ledger annotation, not a ruling.</p>
+<table>
+<thead>
+<tr>
+<th>Statement or common paraphrase</th>
+<th>What the sources say</th>
+<th>Source</th>
+<th>Flag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Doubilet shows Conner died later than Dec 23"</td>
+<td>Doubilet's declaration places death Dec 28, 2002 – Jan 5, 2003 against DeVore's Dec 21–24 (avg Dec 23). The Order says the declaration is <strong>not "new"</strong> (repeats Jeanty's 2015 theory) and the claim is barred</td>
+<td><a href="https://www.scottpetersonappeal.org/uploads/2/4/8/2/24829415/volume_1_-_exhibits_1-2_redacted_[file_stamped]_-_copy_2.pdf">Exh. 1</a>, <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Order</a>, <a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">opinion</a></td>
+<td>The word "new" is contested: the petition says the <em>underlying data</em> is new; the Order says the methodology and conclusion are not</td>
+</tr>
+<tr>
+<td>"DeVore used 1984 data"</td>
+<td>Claims say DeVore's equations came from a 1984 article based on a 1979–80 cross-sectional study; the Order reports Jeanty saying the formula came from one 1984 study and should have used another 1984 study</td>
+<td><a href="https://www.scottpetersonappeal.org/uploads/2/4/8/2/24829415/volume_1_-_exhibits_1-2_redacted_[file_stamped]_-_copy_2.pdf">Exh. 1</a>, <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Order</a></td>
+<td>What DeVore himself said at trial about the basis is <strong>not confirmed</strong> in the opinion text read</td>
+</tr>
+<tr>
+<td>"The hair in the boat is Laci's"</td>
+<td>Hair clamped in pliers under a boat seat; <strong>mtDNA</strong> of a fragment matched a reference sample from Laci's mother (<strong>same maternal lineage</strong>)</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">opinion</a></td>
+<td>mtDNA cannot single out one individual; the precise wording is "maternal lineage"</td>
+</tr>
+<tr>
+<td>"The cement came from the trailer" vs "from the workbench"</td>
+<td>The Order names the <strong>flatbed trailer</strong> (pp. 46–47) in one place and a <strong>makeshift workbench</strong> at the warehouse (p. 113) in another</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Order</a></td>
+<td>Internal difference in the Order (OCR'd text); original pages not re-checked. Mesh edge <code>T.cement</code>–<code>T.cement_workbench</code> is one of the 2 frustrated edges</td>
+</tr>
+<tr>
+<td>"One tarp" vs "boat cover and tarp in the truck"</td>
+<td>Opinion: umbrellas and <strong>a tarp</strong> in the truck bed; Order p. 113: <strong>both the cover and the blue tarp</strong>; preliminary-hearing summaries: umbrellas wrapped in a blue tarp with the brown canvas cover bunched up</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">opinion</a>, <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Order</a>, <a href="https://www.modbee.com/news/local/crime/scott-peterson-case/peterson-preliminary-trial/article3096554.html">Modesto Bee</a></td>
+<td>Descriptions differ; unreconciled (edge <code>TA.two_items</code>–<code>TA.truck_dec24</code>)</td>
+</tr>
+<tr>
+<td>"Boat never registered" vs "paperwork filed"</td>
+<td>Opinion: never registered the boat. Defense-side site: his own name and address went to the DMV on 12-9-02</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">opinion</a>, <a href="https://www.scottpetersonappeal.org/scotts-boat.html">defense-side</a></td>
+<td>Unreconciled; a seller's transfer notice is not necessarily a registration</td>
+</tr>
+<tr>
+<td>"Paid $1,500" / "$1,400 cash"</td>
+<td>Listed at $1,500; reported price $1,400 in cash (14 $100 bills per the seller via CNN)</td>
+<td><a href="https://edition.cnn.com/2003/LAW/11/06/peterson.hearing/index.html">CNN</a>, <a href="https://pwc-sii.com/Research/scenes/boat.htm">advocacy page</a></td>
+<td>Price figure is second-hand</td>
+</tr>
+<tr>
+<td>"Over 300 recorded calls"</td>
+<td>AP/CBS report "more than 300 calls"; the call chart lists roughly three dozen entered as exhibits (Dec 16, 2002 – Feb 19, 2003)</td>
+<td><a href="https://www.cbsnews.com/news/tale-of-the-peterson-tapes/">CBS</a>, <a href="https://pwc-sii.com/CourtDocs/Exhibits/P-195D.htm">exhibit page</a></td>
+<td>Count not confirmed in a court record I read</td>
+</tr>
+<tr>
+<td>"Eiffel Tower call from a vigil"</td>
+<td>Opinion: he called "from a vigil"; CNN: "minutes before" it; Dec 31 call(s)</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">opinion</a>, <a href="https://www.cnn.com/2004/LAW/08/11/peterson.ctv/index.html">CNN</a></td>
+<td>Exact times differ across sources</td>
+</tr>
+<tr>
+<td>"Judge Hill threw out the case"</td>
+<td>Judge Elizabeth M. Hill (San Mateo Superior) on Apr 27, 2026 <strong>declined to issue an order to show cause and denied all 14 claims</strong> of the Aug 4, 2025 third petition; barred claims not within the actual-innocence exception</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Order</a>, <a href="https://www.stanislaus-da.org/pdf/news/2026/press-release-05-12-2026-SPeterson.pdf">DA release</a></td>
+<td>A denial of a habeas petition is not a finding on guilt or innocence</td>
+</tr>
+<tr>
+<td>"An appeal is pending"</td>
+<td>LAIP says it will appeal; DA says the team vowed to challenge; a separate Juror 7 matter was pending in the Cal. Supreme Court as of May 12, 2026</td>
+<td><a href="https://www.innocencela.org/press/los-angeles-innocence-project-to-appeal-judges-ruling-declining-to-review-new-evidence-supporting-scott-petersens-claim-of-actual-innocence">LAIP</a>, <a href="https://www.stanislaus-da.org/pdf/news/2026/press-release-05-12-2026-SPeterson.pdf">DA</a></td>
+<td><strong>No filing confirmed</strong></td>
+</tr>
+<tr>
+<td>Trial verdict / sentence dates</td>
+<td>Guilt verdict Nov 12, 2004; penalty verdict Dec 13, 2004; sentence Mar 16, 2005; 2020 opinion affirmed guilt phase, reversed the death sentence</td>
+<td><a href="https://www.latimes.com/archives/la-xpm-2005-mar-17-me-peterson17-story.html">LA Times</a>, <a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">opinion</a></td>
+<td>Later re-sentencing not retrieved</td>
+</tr>
+<tr>
+<td>"Cheng placed the bodies' origin at Brooks Island"</td>
+<td>Cheng: estimated location for Conner near the southern tip of Brooks Island, no likely location for Laci; Feagin (Delft3D, 2025): that anchor point "unlikely", most probable origin south of Point Isabel around the Albany Bulb</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">opinion</a>, <a href="https://www.scottpetersonappeal.org/uploads/2/4/8/2/24829415/volume_4_-_exhibits_3-7_redacted_[file_stamped]_-_copy_2.pdf">Exh. 3</a></td>
+<td>Both are model-based; Order treats the Feagin claim as not new</td>
+</tr>
+</tbody>
+</table>
+<h2 class="pb">3. Ledger entries: what the Nexus registers</h2>
+<p>Oasis gate column = pass 1 → pass 2 (C admit/commit, B buffer, R recycle). The topo rerun leaves every gate unchanged in pass 1 and in warm-start pass 2 (section 7), so these columns stand for the topo-placed passes too.</p>
+<h3>3.1 Trial evidence (2004), as the 2020 opinion summarizes it</h3>
+<table>
+<thead>
+<tr>
+<th>Genesis ledger id</th>
+<th>role</th>
+<th>what the source says (neutral paraphrase)</th>
+<th>short excerpt (verified)</th>
+<th>sources</th>
+<th>flag</th>
+<th>Oasis gate p1→p2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T.boat_buy</code></td>
+<td>record</td>
+<td>Boat bought Dec 9, 2002 without its anchors; never registered; purchase not mentioned to family or friends (opinion's summary of prosecution evidence).</td>
+<td>“bought it on December 9, without the anchors that came with the boat”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.boat_search</code></td>
+<td>record</td>
+<td>Computer searches Dec 7-8, 2002: boats for sale, boat ramps, nautical charts, currents and maps incl. the Brooks Island area (prosecution evidence per opinion).</td>
+<td>“examining nautical charts, currents, and maps for the Berkeley Marina and San Francisco Bay, including the area around Brooks Island”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>R→R</td>
+</tr>
+<tr>
+<td><code>T.anchor</code></td>
+<td>record</td>
+<td>A 'homemade anchor' made of concrete seen in the boat at the warehouse on Dec 24; no long rope.</td>
+<td>“homemade anchor" made of concrete in Peterson's boat, but no long rope”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.cement</code></td>
+<td>record</td>
+<td>Chunks of concrete in the boat cover; small chunks of cement and a claw hammer with cement powder in the truck bed.</td>
+<td>“The boat cover had chunks of concrete in it.”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.cement_trailer</code></td>
+<td>record</td>
+<td>Order (p.46-47, as OCR'd): concrete debris in the boat cover 'matched both the homemade boat anchor and the concrete debris on his flatbed trailer'.</td>
+<td>“matched both the homemade boat anchor and the concrete debris on his flatbed trailer”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>OCR text of the Order; check original page 46-47</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.cement_workbench</code></td>
+<td>record</td>
+<td>Order (p.113, as OCR'd) and DA fact sheet: debris in the cover 'consistent with' the anchor and cement debris on a makeshift workbench at the warehouse.</td>
+<td>“cement debris on the Petitioner's makeshift workbench at the”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/PetersonFactSheet07.16.26.pdf">DA fact sheet</a></td>
+<td>differs from p.46-47 wording (trailer vs workbench)</td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>T.hair</code></td>
+<td>record</td>
+<td>Hair clamped in pliers under the boat seat; mtDNA of a fragment matched a reference sample from Sharon (Laci's mother), i.e. same maternal lineage; did not match Peterson. mtDNA shows maternal lineage, not an individual.</td>
+<td>“its donor had the same maternal lineage as Sharon”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.frey_lies</code></td>
+<td>record</td>
+<td>Peterson told Frey he had never been married; Dec 15 said he would be in Europe; Dec 23 rented a private mailbox and called claiming to be in Maine; Dec 25 and Jan 3 denied an affair to police.</td>
+<td>“Peterson initially told Frey he had never been married”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.first_holiday</code></td>
+<td>record</td>
+<td>Dec 9: Peterson told Frey he had been married but had 'lost' his wife and the holidays would be his first without her (Frey's account in opinion); Order (p.47) says this was the same day as the boat purchase.</td>
+<td>“had in fact been married, but had "lost" his wife”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.fishing_story</code></td>
+<td>record</td>
+<td>Asked what he was fishing for he gave a blank look; angler-expert Cuanang testified Brooks Island was the wrong place for sturgeon; Peterson said he had never fished the Bay before.</td>
+<td>“Brooks Island was the wrong place to seek sturgeon”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.marina_trips</code></td>
+<td>record</td>
+<td>GPS/surveillance showed at least five January trips (~90 miles each way) from Modesto to the Berkeley Marina, each in a different vehicle, short stays.</td>
+<td>“at least five times in January, each time using a different vehicle”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.post_actions</code></td>
+<td>record</td>
+<td>After Dec 24: sold Laci's car (Jan 29), terminated warehouse lease, discussed selling house, converted nursery to storage; Apr 12 bought a car in his mother's name; at arrest ~$15,000 cash and two licences.</td>
+<td>“The nursery for Conner was converted into storage space.”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.april_explain</code></td>
+<td>challenge</td>
+<td>Defense explanations at trial: mother's name used at her suggestion; cash reimbursed by his mother; brother's licence for golf-club discount.</td>
+<td>“His use of his mother's name to purchase a car was at her suggestion”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.dog_marina</code></td>
+<td>record</td>
+<td>Trailing dog Trimble, given Laci's sunglasses at the Berkeley Marina on Dec 28, alerted along a path that ended at the water.</td>
+<td>“Trimble alerted to Laci's scent along a path that led out onto a dock and ended at the water”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.dog_limits</code></td>
+<td>record</td>
+<td>Limits stated by the courts: trial judge excluded all other dog-scent evidence for lack of foundation and independent corroboration, admitting only the marina trailing; gasoline can make trailing 'extremely difficult'; corroboration was that remains washed ashore near the marina.</td>
+<td>“except for evidence of scent trailing at the Berkeley Marina”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.dog_defense</code></td>
+<td>challenge</td>
+<td>Defense handler's dog (T.J.), given Laci's slipper at the marina on Dec 28, 'discovered no scent trail'.</td>
+<td>“discovered no scent trail”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.cheng</code></td>
+<td>record</td>
+<td>Dr. Ralph Cheng (USGS hydrologist): estimated a location for Conner near the southern tip of Brooks Island, no likely location for Laci; divers at the target found nothing relevant.</td>
+<td>“He was able to estimate a location for Conner near the southern tip of Brooks Island, but no likely location for Laci.”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.bodies</code></td>
+<td>record</td>
+<td>Apr 13-14, 2003: Conner found about a mile from Brooks Island's southern tip; Laci found at Point Isabel, south of Conner; no cause of death determinable for Laci.</td>
+<td>“The location was just over a mile from the southern tip of Brooks Island.”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.devore</code></td>
+<td>record</td>
+<td>Dr. Greggory DeVore: from post-mortem bone growth estimated Conner's death between Dec 21 and Dec 24, 2002, average Dec 23.</td>
+<td>“of death as falling between December 21 and December 24, with an average of December 23”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.defense_ga</code></td>
+<td>challenge</td>
+<td>Defense expert at trial: from ultrasounds and other evidence, Conner lived until after Christmas.</td>
+<td>“Conner lived until after Christmas”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.burglary_def</code></td>
+<td>challenge</td>
+<td>Defense third-party theory: a burglary on the Petersons' street that week; a stranger asking for money; police follow-up questioned.</td>
+<td>“a burglary had occurred on the Petersons' street the week of her disappearance”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.no_forced</code></td>
+<td>record</td>
+<td>Police found no forced entry at the house; nothing missing except one pair of earrings.</td>
+<td>“there had been no forced entry at the house”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.clothing</code></td>
+<td>record</td>
+<td>Remains' residual fabric consistent with light capris (Amy's recollection); inconsistent with Peterson's account of black pants.</td>
+<td>“who told police that Laci was wearing black pants”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.boat_stability</code></td>
+<td>record</td>
+<td>Prosecution introduced the boat maker's stability tests and photographs of a DA's-office employee at similar stage of pregnancy fitting in the boat.</td>
+<td>“the prosecution introduced stability tests the boat model underwent”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.boat_video</code></td>
+<td>challenge</td>
+<td>Defense video of a weighted-dummy demonstration in which the boat sank was excluded by the trial court (upheld in 2020).</td>
+<td>“the trial court excluded the video”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.finances</code></td>
+<td>record</td>
+<td>Prosecution: expenses high relative to income; company never profitable; Laci's inherited jewelry appraised at over $100,000.</td>
+<td>“The Petersons' expenses were high in relation to their current income.”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.finances_def</code></td>
+<td>challenge</td>
+<td>Defense financial expert: the company and the Petersons were reasonably financially healthy.</td>
+<td>“reasonably financially healthy”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.verdict</code></td>
+<td>context</td>
+<td>Jury convicted (1st-degree murder of Laci, 2nd-degree of Conner); Cal. Supreme Court (Aug 24, 2020) affirmed guilt-phase judgment and reversed the death sentence.</td>
+<td>“We reject Peterson's claim that he received an unfair trial as to guilt and thus affirm his convictions for murder.”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+</tbody>
+</table>
+<h3>3.2 Amber Frey phone and recording items</h3>
+<p>Frey's calls and the police-assisted recordings: dates, what was played, call logs and records, her testimony, and how later proceedings characterize it. Items resting on advocacy-hosted copies are flagged; only short excerpts are quoted.</p>
+<table>
+<thead>
+<tr>
+<th>Genesis ledger id</th>
+<th>role</th>
+<th>what the source says (neutral paraphrase)</th>
+<th>short excerpt (verified)</th>
+<th>sources</th>
+<th>flag</th>
+<th>Oasis gate p1→p2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>F.nov19_records</code></td>
+<td>record</td>
+<td>Frey's cell records (Def. Exh. 5O) and the Jacobson chart (People's 207F), as reproduced on an advocacy-hosted page, show Frey called Peterson three times on Nov 19, 2002 before they met Nov 20.</td>
+<td>“4:27 p.m. Amber called Scott Cell 1 &lt;4m&gt;”</td>
+<td><a href="http://www.pwc-sii.com/Research/Amber/AmberTimeline.htm">Frey timeline (advocacy-hosted)</a></td>
+<td>secondary copy of exhibits; official exhibits not retrieved</td>
+<td>R→R</td>
+</tr>
+<tr>
+<td><code>F.call_records</code></td>
+<td>record</td>
+<td>Exhibits listed: People's 207F (chart of all Peterson-Frey calls); Defense 5O (84-page Frey cell record, Nov 1, 2002-Feb 24, 2003); Defense 5N (65 calls Frey placed to a Fresno PD detective, Nov 5, 2002-Feb 19, 2003). Purpose of 5N not established by sources read.</td>
+<td>“Chart shows date, time, and duration of the 65 calls Amber Frey placed to Richard Byrd”</td>
+<td><a href="http://www.pwc-sii.com/Research/Amber/AmberTimeline.htm">Frey timeline (advocacy-hosted)</a></td>
+<td>secondary copy</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>F.frey_cell_only</code></td>
+<td>record</td>
+<td>Frey testified her cell phone was her only phone in Nov 2002 (no home phone).</td>
+<td>“Was the cell phone the only phone that you had?”</td>
+<td><a href="https://pwc-sii.com/CourtDocs/Transcripts/Frey.htm">Frey transcript (advocacy-hosted)</a></td>
+<td>secondary copy of transcript</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>F.police_contact</code></td>
+<td>record</td>
+<td>Dec 30, 2002: Frey contacted police after a friend told her Peterson was connected to the disappearance; she agreed to cooperate and tape future calls.</td>
+<td>“Frey agreed to cooperate and tape future calls from Peterson”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://scottpetersonappeal.org/uploads/2/4/8/2/24829415/petersonhabeas.pdf">2015 petition (advocacy-hosted)</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>F.recorder</code></td>
+<td>record</td>
+<td>Police-supplied recording device; AP/CBS report 'more than 300 calls' recorded; the Jacobson chart lists roughly three dozen calls entered as exhibits (Dec 16, 2002-Feb 19, 2003).</td>
+<td>“more than 300 calls between Peterson and Frey were recorded”</td>
+<td><a href="https://www.cbsnews.com/news/peterson-tapes-amber-grills-scott/">CBS Amber grills</a>; <a href="http://www.pwc-sii.com/Research/Amber/AmberTimeline.htm">Frey timeline (advocacy-hosted)</a></td>
+<td>count reported by media; not confirmed in a court record I read</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>F.maine_calls</code></td>
+<td>record</td>
+<td>Dec 23 Peterson called Frey claiming to be in Maine duck hunting; again Christmas Day 'supposedly still from Maine' (opinion).</td>
+<td>“claiming to be in Maine duck hunting with his father”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>F.nye_paris</code></td>
+<td>record</td>
+<td>Dec 31, 2002 recorded call(s): Peterson said he was near the Eiffel Tower at a New Year's celebration (transcript of a 3:05 pm call; also a call before the vigil per CNN/opinion); played at trial Aug 2004.</td>
+<td>“near the Eiffel Tower and the New Year's celebration is unreal”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://pwc-sii.com/CourtDocs/Exhibits/P-195D.htm">P-195D (advocacy-hosted)</a>; <a href="https://www.cbsnews.com/news/tale-of-the-peterson-tapes/">CBS Peterson tapes</a>; <a href="https://www.cnn.com/2004/LAW/08/11/peterson.ctv/index.html">CNN 8/11/04</a></td>
+<td>opinion says he called 'from a vigil'; CNN says 'minutes before' it; exact times differ across sources</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>F.jan6_admission</code></td>
+<td>record</td>
+<td>Jan 6, 2003 recorded call: Peterson told Frey he was married and had been in Modesto the whole time; per CBS, 'I have lied to you that I've been traveling'.</td>
+<td>“I have lied to you that I've been traveling”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://www.cbsnews.com/news/peterson-tapes-amber-grills-scott/">CBS Amber grills</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>F.recorded_admission</code></td>
+<td>record</td>
+<td>Order (p.46-47) cites 'his recorded statement to Frey admitting that he told her weeks prior to Laci's disappearance that he had lost his wife'. Which recorded call is meant is not identified in the sources I read.</td>
+<td>“recorded statement to Frey admitting that he told her weeks prior”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>specific call not identified</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>F.wiretap</code></td>
+<td>record</td>
+<td>Authorized wiretap of Peterson's phone: evidence he took days to follow up on a Washington sighting while telling others he had done so at once (opinion). Warrant date Jan 10, 2003 appears only in an advocacy compilation.</td>
+<td>“authorized wiretap of Peterson's phone”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="http://www.pwc-sii.com/Research/Amber/AmberTimeline.htm">Frey timeline (advocacy-hosted)</a></td>
+<td>wiretap date secondary only</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>F.motive_closing</code></td>
+<td>challenge</td>
+<td>Prosecutor's closing, as quoted in the 2015-era defense petition: 'I don't think [Scott] killed Laci Peterson to go marry Amber Frey' (109 RT 20209); Frey represented 'freedom'.</td>
+<td>“I don't think [Scott] killed Laci Peterson to go marry Amber Frey”</td>
+<td><a href="https://scottpetersonappeal.org/uploads/2/4/8/2/24829415/petersonhabeas.pdf">2015 petition (advocacy-hosted)</a>; <a href="http://www.pwc-sii.com/Research/Amber/AmberTimeline.htm">Frey timeline (advocacy-hosted)</a></td>
+<td>quoted second-hand from a defense document</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>F.advocacy_claim</code></td>
+<td>challenge</td>
+<td>Advocacy compilation argues: 'The State also failed to produce any incriminating statements made by Scott to Amber.' (a characterization, not a court finding)</td>
+<td>“The State also failed to produce any incriminating statements made by Scott to Amber.”</td>
+<td><a href="http://www.pwc-sii.com/Research/Amber/AmberTimeline.htm">Frey timeline (advocacy-hosted)</a></td>
+<td>advocacy site; blog dated Mar 2015</td>
+<td>B→B</td>
+</tr>
+</tbody>
+</table>
+<h3>3.3 Boat, trailer and vehicles</h3>
+<p>Warehouse and residence are in <strong>Modesto</strong> (opinion); no street address is used and neither is drawn on the Bay map (they are about 90 miles from the marina).</p>
+<table>
+<thead>
+<tr>
+<th>Genesis ledger id</th>
+<th>role</th>
+<th>what the source says (neutral paraphrase)</th>
+<th>short excerpt (verified)</th>
+<th>sources</th>
+<th>flag</th>
+<th>Oasis gate p1→p2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>V.boat_spec</code></td>
+<td>record</td>
+<td>Boat: a 14-foot aluminum fishing boat (sold to Peterson Dec 9, 2002). Make/model 'Gamefisher' (Sears Gamefisher) appears only in advocacy-hosted exhibit lists; not confirmed in a court opinion I read.</td>
+<td>“did you used to own a 14 foot aluminum fishing boat?”</td>
+<td><a href="https://pwc-sii.com/CourtDocs/Transcripts/PetersonBruce.htm">Bruce Peterson transcript (advocacy-hosted)</a>; <a href="https://pwc-sii.com/Research/scenes/boat.htm">boat page (advocacy)</a>; <a href="http://pwc-sii.com/CourtDocs/Pexhibits.htm">People's exhibit list (advocacy)</a></td>
+<td>make/model from secondary exhibit list</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>V.boat_purchase</code></td>
+<td>record</td>
+<td>Purchase: seller advertised after Thanksgiving 2002 (asking $1,500); Peterson arranged to buy Dec 8 and bought Dec 9 (opinion; defense-side site); reported price $1,400 cash (14 $100 bills, per the seller via CNN's preliminary-hearing report).</td>
+<td>“paid for it with 14 $100 bills”</td>
+<td><a href="https://edition.cnn.com/2003/LAW/11/06/peterson.hearing/index.html">CNN 11/6/03</a>; <a href="https://pwc-sii.com/CourtDocs/Transcripts/PetersonBruce.htm">Bruce Peterson transcript (advocacy-hosted)</a>; <a href="https://pwc-sii.com/Research/scenes/boat.htm">boat page (advocacy)</a></td>
+<td>price figure from CNN/seller; advocacy page says $1,400 cash</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>V.boat_anchor_origin</code></td>
+<td>record</td>
+<td>Order: the boat was sold without an anchor because the seller wanted to keep his anchor for his next boat (trial testimony, 62 RT 12155).</td>
+<td>“it didn't include an anchor because Bruce Peterson wanted to keep”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>V.boat_towed</code></td>
+<td>record</td>
+<td>Order p.113: trial evidence was that Peterson said he went to the Berkeley Marina to fish with 'the aluminum boat towed by a trailer'; the seller identified photos of how the cover secures during towing.</td>
+<td>“the aluminum boat towed by a trailer”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>V.trailer_boat</code></td>
+<td>record</td>
+<td>A trailer used to transport the boat is listed as People's Exhibit 300 (advocacy-hosted exhibit list); whether the $1,500 price included the trailer was asked at trial but the answer is not in the excerpt I read.</td>
+<td>“300: The trailer used to transport the boat”</td>
+<td><a href="http://pwc-sii.com/CourtDocs/Pexhibits.htm">People's exhibit list (advocacy)</a>; <a href="https://pwc-sii.com/CourtDocs/Transcripts/PetersonBruce.htm">Bruce Peterson transcript (advocacy-hosted)</a></td>
+<td>trailer inclusion in sale unconfirmed</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>V.boat_storage</code></td>
+<td>record</td>
+<td>Boat stored at Peterson's leased company warehouse in Modesto; on Dec 24 he took Det. Brocchini there; Laci visited the warehouse Dec 20 (Order).</td>
+<td>“company warehouse where he stored a boat”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>warehouse is in Modesto (about 90 miles from the marina); no street address used</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>V.boat_reg_defense</code></td>
+<td>challenge</td>
+<td>Defense-side site: Peterson used his own name and address with the seller, filed with the DMV on 12-9-02 -- vs. the opinion's statement that he 'never registered the boat'. Not reconciled in the sources read (a seller's notice of transfer is not necessarily a registration).</td>
+<td>“This information was filed with the DMV on 12-9-02.”</td>
+<td><a href="https://www.scottpetersonappeal.org/scotts-boat.html">scotts-boat (defense-side)</a></td>
+<td>defense-side assertion; conflicts with opinion wording</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>V.trailer_rings</code></td>
+<td>record</td>
+<td>Defense-side site reports Det. Brocchini testified to 'distinct rings' on the trailer at the warehouse (the prosecution's 'anchor factory' idea); the Order's recital of the prosecution's argument uses 'flatbed trailer' wording.</td>
+<td>“Detective Brochinni said there were 'distinct rings' on the trailer.”</td>
+<td><a href="https://www.scottpetersonappeal.org/scotts-boat.html">scotts-boat (defense-side)</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>second-hand via defense-side site; not in a court document I read</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>V.concrete_defense</code></td>
+<td>challenge</td>
+<td>Defense-side account: concrete on the trailer was left from September fence work (competitor and friend saw posts/concrete; 60-lb bags returned unused). The page dates the return 'Nov 1, 2003', which cannot be right for a Dec 2002 case -- likely 2002.</td>
+<td>“he returned three unused bags of concrete to Lowe's on November 1, 2003.”</td>
+<td><a href="https://www.scottpetersonappeal.org/scotts-boat.html">scotts-boat (defense-side)</a></td>
+<td>defense-side assertion with a date typo</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>V.truck</code></td>
+<td>record</td>
+<td>Peterson's truck: opinion calls it 'Peterson's truck' (cab: fishing rod, lures receipt; bed: umbrellas/tarp, cement chunks, claw hammer with cement powder; small blood spots he explained as a hand cut). Make/model (2002 Ford F-150 4x4) comes only from an advocacy-hosted exhibit compilation.</td>
+<td>“2002 Ford F-150 4x4 Pickup truck”</td>
+<td><a href="http://www.pwc-sii.com/Research/scenes/pickup.htm">pickup page (advocacy)</a>; <a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a></td>
+<td>make/model second-hand</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>V.jan_vehicles</code></td>
+<td>record</td>
+<td>Opinion: January marina trips in different vehicles: gray Subaru (Jan 5), red Honda (Jan 6), white pickup (Jan 9), Laci's Land Rover (Jan 26), rented Dodge Dakota (Jan 27); Jan 29 he sold 'Laci's car' trading it in for a Dodge Dakota pickup. The opinion does not say whether 'Laci's car' and the Land Rover are the same vehicle.</td>
+<td>“he drove there in a gray Subaru”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>V.mercedes</code></td>
+<td>record</td>
+<td>Apr 12, 2003: bought a car in his mother's name for $3,600 cash (opinion). A used Mercedes-Benz per AP; '1984 Mercedes-Benz 500SEC, maroon' from advocacy-hosted pages (one reproduces a Court TV list).</td>
+<td>“bought a car using his mother's name”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://www.recordnet.com/story/news/2004/10/26/peterson-s-parents-take-stand/50684390007/">AP via Record 10/26/04</a>; <a href="https://pwc-sii.com/Timeline/arrest.htm">arrest page (advocacy)</a>; <a href="http://pwc-sii.com/Media/car.htm">Court TV list (advocacy-hosted)</a></td>
+<td>model/year secondary</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>V.truck_sold</code></td>
+<td>challenge</td>
+<td>Defense explanations: (opinion) using his mother's name was at her suggestion, to avoid impound; (AP) another son was going to buy Peterson's pickup. (Only the AP pickup-sale point was read from the excerpt.)</td>
+<td>“Jackie Peterson said another son was going to buy Scott Peterson's pickup”</td>
+<td><a href="https://www.recordnet.com/story/news/2004/10/26/peterson-s-parents-take-stand/50684390007/">AP via Record 10/26/04</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+</tbody>
+</table>
+<h3>3.4 Tarp, boat cover and umbrellas</h3>
+<p>No source I found reports a separate "tarp-covered item" beyond the boat cover, blue tarp and umbrellas listed here; searched: opinion, Order, DA fact sheet, news, advocacy pages. <strong>Not found / unconfirmable.</strong> Wet or moved items found: the boat cover had a wet stain and strong gasoline odor (Order p. 113; opinion); the umbrellas were moved from the truck to the yard within three days (Modesto Bee).</p>
+<table>
+<thead>
+<tr>
+<th>Genesis ledger id</th>
+<th>role</th>
+<th>what the source says (neutral paraphrase)</th>
+<th>short excerpt (verified)</th>
+<th>sources</th>
+<th>flag</th>
+<th>Oasis gate p1→p2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TA.truck_dec24</code></td>
+<td>record</td>
+<td>Dec 24 evening: Det. Brocchini saw 'large patio umbrellas and a tarp in the truck bed' (opinion); Modesto Bee: a blue tarp wrapped around umbrellas, against the tailgate; Peterson said he meant to drop the umbrellas at the warehouse but forgot.</td>
+<td>“saw large patio umbrellas and a tarp in the truck bed”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://www.modbee.com/news/local/crime/scott-peterson-case/peterson-preliminary-trial/article3096554.html">Modesto Bee prelim</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>TA.two_items</code></td>
+<td>record</td>
+<td>Order p.113 wording: 'Both the cover and the blue tarp were observed by police in the bed of Petitioner's truck on the night he reported Laci Peterson missing'; an advocacy-hosted summary of the preliminary hearing says umbrellas in a blue tarp with the brown canvas boat cover 'bunched up'. The opinion mentions one tarp.</td>
+<td>“Both the cover and the blue tarp were observed by police in the bed”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a>; <a href="https://pwc-sii.com/Timeline/Prelim.htm">prelim timeline (advocacy)</a></td>
+<td>one tarp (opinion) vs cover + tarp (Order)</td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>TA.moved</code></td>
+<td>record</td>
+<td>Three days later (search warrant, Dec 27) the umbrellas were in the back yard (Modesto Bee); police found the boat cover and a blue tarp in backyard sheds (opinion).</td>
+<td>“The umbrellas were in the back yard of the Petersons' Co-vena Avenue home three days later”</td>
+<td><a href="https://www.modbee.com/news/local/crime/scott-peterson-case/peterson-preliminary-trial/article3096554.html">Modesto Bee prelim</a>; <a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="http://pwc-consulting.blogspot.com/2012/01/december-27th-search-warrant-results.html">advocacy blog</a></td>
+<td>'overhang between the north and south sheds' details are from an advocacy blog quoting testimony</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>TA.cover_gas</code></td>
+<td>record</td>
+<td>Boat cover found under a leaking gas blower; Order: witnesses testified to a wet stain and a gas odor so strong it was aired over a fence before transport; criminalist noted lingering odor. Opinion: cover 'smelling heavily of gasoline'; gasoline makes scent trailing 'extremely difficult'.</td>
+<td>“Witnesses testified to a wet stain on the cover and an odor of gas”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a>; <a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://pwc-sii.com/Research/scenes/covena/cover.htm">boat-cover page (advocacy)</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>TA.cover_tests</code></td>
+<td>record</td>
+<td>Order: lack of blood, urine or feces on the boat cover 'was presented at trial and not discovered after trial'; cover seized and forensically tested before trial.</td>
+<td>“evidence of blood, urine, or feces on the boat cover was presented at trial”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a>; <a href="https://pwc-sii.com/Research/scenes/covena/cover.htm">boat-cover page (advocacy)</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>TA.theory</code></td>
+<td>record</td>
+<td>Prosecution theory (opinion): Laci's body wrapped in a tarp in the truck bed, covered with the umbrellas, driven to the warehouse and moved to the boat; later the boat cover put under a leaky gas blower so any scent would be obscured.</td>
+<td>“He wrapped Laci's body in a tarp in the bed of his truck, covered her with the patio umbrellas”</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>TA.cover_boat_use</code></td>
+<td>record</td>
+<td>Prosecution argument that the boat cover concealed the body on the drive to the marina; Order: 'a reasonable inference from the admitted trial evidence' (seller: boat sold with a cover).</td>
+<td>“was a reasonable inference from the admitted trial evidence”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td></td>
+<td>C→C</td>
+</tr>
+</tbody>
+</table>
+<h3>3.5 Later scientific claims, petitions and Nexus dispositions (rulings), plus open items</h3>
+<p>Ruling entries (<code>D.*</code>) are registered as dispositions: the Nexus records them but does not use them to close a contradiction. <code>O.*</code> are open items.</p>
+<table>
+<thead>
+<tr>
+<th>Genesis ledger id</th>
+<th>role</th>
+<th>what the source says (neutral paraphrase)</th>
+<th>short excerpt (verified)</th>
+<th>sources</th>
+<th>flag</th>
+<th>Oasis gate p1→p2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>D.order_frey</code></td>
+<td>disposition</td>
+<td>Order (p.47): Peterson's statements predicting Laci's disappearance were 'powerful evidence of pre-planning'; lies about the affair 'evidence of consciousness of guilt'.</td>
+<td>“powerful evidence of pre-planning”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a>; <a href="https://www.stanislaus-da.org/pdf/news/2026/press-release-05-12-2026-SPeterson.pdf">DA press release</a></td>
+<td></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>P.hab2015</code></td>
+<td>challenge</td>
+<td>First habeas petition filed Nov 23, 2015 in the Cal. Supreme Court (fetal-age and Cheng/hydrology claims supported by Jeanty, Feagin and Cheng declarations).</td>
+<td>“Petitioner filed his first habeas petition in the California Supreme Court on November 23, 2015.”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>P.hab2015_ruling</code></td>
+<td>disposition</td>
+<td>Cal. Supreme Court ruled on the first petition on Oct 14, 2020 (case S230782); the Order says it 'reviewed and rejected' the fetal-age and Cheng claims on the merits. I did not read that 2020 ruling itself.</td>
+<td>“The California Supreme Court reviewed and rejected this claim on the merits.”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>second-hand via the 2026 Order</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>P.jeanty</code></td>
+<td>challenge</td>
+<td>Dr. Jeanty's 2015-petition declaration (as described in the Order): DeVore used the incorrect formula; with the 'correct' formula death was Jan 3, 2003; he could have so testified at trial.</td>
+<td>“Dr. DeVore had used the incorrect formula to calculate the date of Conner's death”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>P.devore_1984</code></td>
+<td>challenge</td>
+<td>Claim: DeVore relied on equations from a 1984 article (Jeanty et al.) from a 1979-80 cross-sectional study (Doubilet Exh. 1); the Order says Jeanty said the formula came from one 1984 study and he should have applied another 1984 study.</td>
+<td>“data and equations published in a 1984 article by Dr. Philippe Jeanty”</td>
+<td><a href="https://www.scottpetersonappeal.org/uploads/2/4/8/2/24829415/volume_1_-_exhibits_1-2_redacted_[file_stamped]_-_copy_2.pdf">Exh. 1 Doubilet</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>P.doubilet</code></td>
+<td>challenge</td>
+<td>Dr. Peter Doubilet declaration (Claim 1): newer fetal-growth studies place Conner's death between Dec 28, 2002 and Jan 5, 2003, versus DeVore's Dec 23.</td>
+<td>“died between December 28, 2002 and January 5, 2003”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a>; <a href="https://www.scottpetersonappeal.org/uploads/2/4/8/2/24829415/volume_1_-_exhibits_1-2_redacted_[file_stamped]_-_copy_2.pdf">Exh. 1 Doubilet</a>; <a href="https://www.latimes.com/california/story/2025-07-09/why-is-the-innocence-project-trying-to-free-scott-peterson">LA Times 7/9/25</a></td>
+<td></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>P.doubilet_same</code></td>
+<td>disposition</td>
+<td>Order: Doubilet's opinion 'mostly reiterate[s] or at best elaborate[s]' Jeanty's; Doubilet acknowledges Jeanty's conclusion is similar; petitioner's reply says it is 'the underlying scientific data that is new, not the methodology'.</td>
+<td>“Dr. Jeanty's conclusion about the date of Conner's death is similar to mine”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>P.devore_leaf</code></td>
+<td>challenge</td>
+<td>Investigator Leaf's declaration (Dec 2024 interview): DeVore said it 'would have been better' if he had the NICHD 2022 study at trial; the Order finds this does not meet the statutory definition of repudiation.</td>
+<td>“it would have been better”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td></td>
+<td>C→B</td>
+</tr>
+<tr>
+<td><code>P.feagin</code></td>
+<td>challenge</td>
+<td>Dr. Feagin (Delft3D-FLOW, actual historic wind/tide/inflow data): Cheng's anchor point 'unlikely'; most probable origin 'south of Point Isabel, around the Albany Bulb'; could not produce tracks from two alternate sites.</td>
+<td>“the most probable anchoring location for the bodies prior to their discovery”</td>
+<td><a href="https://www.scottpetersonappeal.org/uploads/2/4/8/2/24829415/volume_4_-_exhibits_3-7_redacted_[file_stamped]_-_copy_2.pdf">Exh. 3 Feagin</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a>; <a href="https://www.latimes.com/california/story/2025-07-09/why-is-the-innocence-project-trying-to-free-scott-peterson">LA Times 7/9/25</a></td>
+<td></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>P.feagin15</code></td>
+<td>challenge</td>
+<td>Feagin 2015-petition declaration (per Order): bodies could have originated from three locations, one 'at least marginally consistent' with Cheng's; two others also plausible; Cheng's testimony 'scientifically unreliable'.</td>
+<td>“marginally consistent”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>P.cheng_decl</code></td>
+<td>challenge</td>
+<td>Cheng's declaration (per Order): unknown when bodies started moving, so origin cannot be pinpointed with high probability; bodies could have been placed 'anywhere along the two-mile vector path'.</td>
+<td>“anywhere along the two-mile vector path”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>P.laci_boat</code></td>
+<td>challenge</td>
+<td>Claim 6: handwriting-expert evidence that Laci wrote an anchor-price note, to show she knew of the boat and undercut secrecy; the Order notes the prosecutor's rebuttal conceded jurors might find Laci knew.</td>
+<td>“authorship would show her awareness of the boat purchase”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>P.burglary</code></td>
+<td>challenge</td>
+<td>Claim that Medina-area burglars (and an orange van) were responsible; DA fact sheet quotes the Order as finding the theory 'speculative, at best'.</td>
+<td>“speculative, at best”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/PetersonFactSheet07.16.26.pdf">DA fact sheet</a></td>
+<td>from the DA's fact sheet summarizing the Order</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>P.hab2025</code></td>
+<td>challenge</td>
+<td>Third habeas petition, 14 claims incl. actual innocence, filed Aug 4, 2025 in San Mateo Superior Court (replacing claims 2-19 from the Court of Appeal).</td>
+<td>“Petitioner's August 4, 2025 habeas corpus petition”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a>; <a href="https://www.scottpetersonappeal.org/appeal-information.html">appeal info (defense-side)</a>; <a href="https://www.stanislaus-da.org/pdf/news/2026/press-release-05-12-2026-SPeterson.pdf">DA press release</a></td>
+<td></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>D.order_all</code></td>
+<td>disposition</td>
+<td>Judge Elizabeth M. Hill, San Mateo Superior Court, Apr 27, 2026 (Case SC055500A / HC-3201): declined to issue an order to show cause and denied all claims; found barred claims not within the actual-innocence exception.</td>
+<td>“declines to issue an order to show cause and denies all claims”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a>; <a href="https://www.stanislaus-da.org/pdf/news/2026/press-release-05-12-2026-SPeterson.pdf">DA press release</a>; <a href="https://www.latimes.com/california/story/2026-04-29/scott-petersons-evidence-appeal-ruling">LA Times 4/29/26</a></td>
+<td></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>D.order_doubilet</code></td>
+<td>disposition</td>
+<td>Order on Claim 1: not new; Miller bar applies; Doubilet 'merely repeats and elaborates upon the same contested theories that existed at the time of trial'.</td>
+<td>“merely repeats and elaborates upon the same contested theories”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a>; <a href="https://www.latimes.com/california/story/2026-04-29/scott-petersons-evidence-appeal-ruling">LA Times 4/29/26</a></td>
+<td></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>D.order_feagin</code></td>
+<td>disposition</td>
+<td>Order on Claim 2: Feagin 'reaches the same conclusion in his 2025 declaration as he did in his earlier declaration'; no change of facts; Miller bar applies.</td>
+<td>“reaches the same conclusion in his 2025 declaration as he did”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td></td>
+<td>C→B</td>
+</tr>
+<tr>
+<td><code>D.order_actual</code></td>
+<td>disposition</td>
+<td>Order: the court 'remains unpersuaded that Petitioner has stated a prima facie claim for relief on the basis of actual innocence'; also 'relevant only to an issue already disputed at trial'.</td>
+<td>“remains unpersuaded that Petitioner has stated a prima facie claim”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a>; <a href="https://www.stanislaus-da.org/pdf/news/2026/press-release-05-12-2026-SPeterson.pdf">DA press release</a></td>
+<td></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>D.laip</code></td>
+<td>party</td>
+<td>LAIP (Apr 28, 2026): disagrees with the ruling 'on every level', says exculpatory evidence was disregarded as 'inadmissible', intends to file in a higher court.</td>
+<td>“We disagree with and are disappointed by the court's ruling on every level”</td>
+<td><a href="https://www.innocencela.org/press/los-angeles-innocence-project-to-appeal-judges-ruling-declining-to-review-new-evidence-supporting-scott-petersens-claim-of-actual-innocence">LAIP release</a></td>
+<td></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>D.da</code></td>
+<td>party</td>
+<td>Stanislaus DA (May 12, 2026): ruling shows the arguments were 'recycled, repackaged and rebranded'; the defense team has vowed to challenge the ruling.</td>
+<td>“recycled, repackaged and rebranded arguments”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/news/2026/press-release-05-12-2026-SPeterson.pdf">DA press release</a></td>
+<td></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>O.appeal</code></td>
+<td>open</td>
+<td>Open: no public confirmation found that an appeal/petition from the Apr 27 ruling was actually filed; DA release says a separate Juror 7 matter was pending in the Cal. Supreme Court as of May 12, 2026.</td>
+<td>“One matter remains pending before the California Supreme Court”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/news/2026/press-release-05-12-2026-SPeterson.pdf">DA press release</a>; <a href="https://www.innocencela.org/press/los-angeles-innocence-project-to-appeal-judges-ruling-declining-to-review-new-evidence-supporting-scott-petersens-claim-of-actual-innocence">LAIP release</a></td>
+<td></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>O.no_data</code></td>
+<td>open</td>
+<td>Open: none of Caitlyn's materials contain fetal-biometry, tide/current, or phone-record data; the pass therefore processes claims as text nodes and computes no case numbers.</td>
+<td>—</td>
+<td>none</td>
+<td></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>P.claim12</code></td>
+<td>challenge</td>
+<td>Claim 12 (2025 petition): prosecutor's boat-cover argument was false; Peterson's declaration says he did not use the cover driving to the marina; also tie-down loop condition, red paint/wood fragments on the boat side, and untested 'End of Ramp' signs at the marina dock.</td>
+<td>“he did not use the boat cover when driving to the Berkeley Marina”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>D.order_claim12</code></td>
+<td>disposition</td>
+<td>Order on Claim 12: procedurally barred by the Dixon rule; the facts pled are not 'new evidence' (known or available at trial); on the merits no prima facie showing.</td>
+<td>“procedurally barred by the Dixon rule without good cause”</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td></td>
+<td>C→C</td>
+</tr>
+</tbody>
+</table>
+<h2 class="pb">4. Delta reconciliation register: the polar edges the mesh holds open</h2>
+<p>Each row is a <code>contradict</code> edge: two ledger entries the NaCl mesh must lock across opposite charge. Delta reconciliation inverts the lattice and re-stabilizes, and the register is unchanged by the inversion. <strong>No edge is marked resolved</strong> in any pass. That is 27 edges in every run.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>statement A</th>
+<th>statement B</th>
+<th>basis</th>
+<th>gate A</th>
+<th>gate B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>T.devore</code></td>
+<td><code>P.doubilet</code></td>
+<td>Dec 23 average vs Dec 28-Jan 5 (Order; Exh. 1)</td>
+<td>B→B</td>
+<td>C→C</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>T.devore</code></td>
+<td><code>P.jeanty</code></td>
+<td>Jeanty: DeVore used the incorrect formula; Jan 3 (Order)</td>
+<td>B→B</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>T.devore</code></td>
+<td><code>T.defense_ga</code></td>
+<td>trial dispute: defense expert said Conner lived past Christmas (opinion)</td>
+<td>B→B</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>P.devore_leaf</code></td>
+<td><code>D.order_doubilet</code></td>
+<td>Order: not a statutory 'repudiation' (Order p.9 n.)</td>
+<td>C→B</td>
+<td>C→C</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>T.cheng</code></td>
+<td><code>P.feagin</code></td>
+<td>Feagin: Cheng's anchor point unlikely; origin near Albany Bulb (Exh. 3; Order)</td>
+<td>B→B</td>
+<td>C→C</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>T.cheng</code></td>
+<td><code>P.feagin15</code></td>
+<td>Feagin 2015: portions of Cheng's testimony 'scientifically unreliable' (Order)</td>
+<td>B→B</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>D.order_feagin</code></td>
+<td><code>P.feagin</code></td>
+<td>Order denies relief on the Feagin claim</td>
+<td>C→B</td>
+<td>C→C</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>T.cement_trailer</code></td>
+<td><code>T.cement_workbench</code></td>
+<td>Order names different matching sources (flatbed trailer p.46-47 vs workbench p.113)</td>
+<td>B→B</td>
+<td>C→C</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>P.laci_boat</code></td>
+<td><code>T.boat_buy</code></td>
+<td>claim: Laci knew of the boat vs secrecy argument (Order)</td>
+<td>B→B</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>T.boat_stability</code></td>
+<td><code>T.boat_video</code></td>
+<td>prosecution stability tests vs excluded defense demonstration (opinion)</td>
+<td>B→B</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>T.finances</code></td>
+<td><code>T.finances_def</code></td>
+<td>prosecution vs defense financial evidence (opinion)</td>
+<td>B→B</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>T.post_actions</code></td>
+<td><code>T.april_explain</code></td>
+<td>defense explanations for April conduct (opinion)</td>
+<td>B→B</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>T.dog_marina</code></td>
+<td><code>T.dog_defense</code></td>
+<td>T.J. found no trail at the same marina on Dec 28 (opinion)</td>
+<td>B→B</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>T.burglary_def</code></td>
+<td><code>T.no_forced</code></td>
+<td>defense burglary theory vs no forced entry (opinion)</td>
+<td>B→B</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>D.order_all</code></td>
+<td><code>P.burglary</code></td>
+<td>Order: 'speculative, at best' (per DA fact sheet)</td>
+<td>C→C</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>F.advocacy_claim</code></td>
+<td><code>D.order_frey</code></td>
+<td>advocacy characterization vs the Order's characterization</td>
+<td>B→B</td>
+<td>C→C</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>D.order_all</code></td>
+<td><code>P.hab2025</code></td>
+<td>denies all claims; no OSC</td>
+<td>C→C</td>
+<td>C→C</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>D.laip</code></td>
+<td><code>D.order_all</code></td>
+<td>LAIP disagrees</td>
+<td>C→C</td>
+<td>C→C</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>D.da</code></td>
+<td><code>D.laip</code></td>
+<td>opposing public statements</td>
+<td>C→C</td>
+<td>C→C</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>P.hab2015_ruling</code></td>
+<td><code>P.jeanty</code></td>
+<td>earlier ruling rejected the fetal-age claim the Jeanty declaration supported (Order)</td>
+<td>B→B</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>P.hab2015_ruling</code></td>
+<td><code>P.feagin15</code></td>
+<td>earlier ruling rejected the Cheng/hydrology claim the Feagin declaration supported (Order)</td>
+<td>B→B</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>V.boat_reg_defense</code></td>
+<td><code>T.boat_buy</code></td>
+<td>defense-side 'filed with the DMV' vs opinion 'never registered' -- unreconciled</td>
+<td>B→B</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>V.concrete_defense</code></td>
+<td><code>V.trailer_rings</code></td>
+<td>alternative account of the trailer residue</td>
+<td>B→B</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>TA.two_items</code></td>
+<td><code>TA.truck_dec24</code></td>
+<td>descriptions differ: cover + blue tarp (Order) vs one tarp (opinion)</td>
+<td>C→C</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>TA.cover_tests</code></td>
+<td><code>TA.cover_boat_use</code></td>
+<td>no blood/urine/feces on the cover (Order recites it as trial evidence)</td>
+<td>B→B</td>
+<td>C→C</td>
+</tr>
+<tr>
+<td>26</td>
+<td><code>P.claim12</code></td>
+<td><code>TA.cover_boat_use</code></td>
+<td>claim says the prosecution's cover argument was false (Order)</td>
+<td>C→C</td>
+<td>C→C</td>
+</tr>
+<tr>
+<td>27</td>
+<td><code>D.order_claim12</code></td>
+<td><code>P.claim12</code></td>
+<td>Order denies Claim 12</td>
+<td>C→C</td>
+<td>C→C</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Frustrated edges (every pass, including the topo reruns):</strong> <code>T.cheng</code> ↔ <code>P.feagin15</code>: support, where the source's agreement is only partial (one of three 2015 Feagin scenarios 'at least marginally consistent' with Cheng). <code>T.cement</code> ↔ <code>T.cement_workbench</code>: support, where the Order describes the debris differently (trailer pp. 46–47 vs workbench p. 113). These are the only two places the mesh cannot assign a consistent polarity.</p>
+<h2 class="pb">5. Path-trace stage: places set on real 3-D topo-bathymetry</h2>
+<p><strong>DEMs used (all downloaded or queried live this run; none synthetic).</strong></p>
+<table>
+<thead>
+<tr>
+<th>role</th>
+<th>dataset</th>
+<th>resolution</th>
+<th>datum</th>
+<th>how obtained</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>primary terrain + water depth</strong></td>
+<td>NOAA NCEI <strong>CUDEM</strong> 1/9 arc-second topobathy tile <code>ncei19_n38x00_w122x50_2022v1</code> (tile file dated 2022-06-24)</td>
+<td>1/9″ ≈ <strong>2.7 m E–W × 3.4 m N–S</strong></td>
+<td>NAD83 / NAVD88 metres (EPSG:5498)</td>
+<td>full tile (213 MB) from the <a href="https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/NCEI_ninth_Topobathy_2014_8483/CA/ncei19_n38x00_w122x50_2022v1.tif">NOAA Digital Coast S3 bucket</a>; <a href="https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/NCEI_ninth_Topobathy_2014_8483/ncei_nintharcsec_dem_m8483_met_forHumans.html">metadata</a>. Subset [-122.415, 37.855, -122.295, 37.935] (W, S, E, N) = 2592 × 3888 cells, range -35.5 to 270.2 m</td>
+</tr>
+<tr>
+<td>cross-check, water</td>
+<td>NOAA NCEI <strong>San Francisco Bay DEM</strong> <code>san_francisco_bay_ca_navd88v2</code></td>
+<td>1/3″ ≈ 10 m</td>
+<td>NAVD88</td>
+<td>point samples via the <a href="https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_all/ImageServer">NCEI DEM ImageServer</a> (getSamples, locked to that raster)</td>
+</tr>
+<tr>
+<td>cross-check, land</td>
+<td><strong>USGS 3DEP</strong> bare-earth dynamic service</td>
+<td>best available; 1 m at most land points here</td>
+<td>NAVD88</td>
+<td>point samples via the <a href="https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer">3DEP ImageServer</a>. 3DEP is land-only: water returns ≈ 0 (hydro-flattened), so it cannot give depth</td>
+</tr>
+<tr>
+<td>shoreline / names</td>
+<td>Census TIGER AREAWATER (earlier maps); OpenStreetMap via Nominatim</td>
+<td>—</td>
+<td>—</td>
+<td>place coordinates as before; Brooks Island now uses the OSM centroid (see below)</td>
+</tr>
+</tbody>
+</table>
+<p>One failure to report: one 3DEP request returned <em>HTTP 502 Bad Gateway</em>. It was retried and succeeded, and the values below are from the successful run. Heights are relative to NAVD88, a survey datum, not a tide level. Actual water depth at any moment depends on the tide, which is not modelled.</p>
+<p><strong>Sampled heights at every placed point.</strong> CUDEM value at the native cell, with the range over the surrounding 5 × 5 cells (≈ 14 × 17 m):</p>
+<div class="tw-samp">
+<table>
+<thead>
+<tr>
+<th>place (id)</th>
+<th>what the source says</th>
+<th>basis of the point</th>
+<th>CUDEM 1/9″ (m)</th>
+<th>5×5-cell range (m)</th>
+<th>NCEI SF Bay 1/3″ (m)</th>
+<th>USGS 3DEP (m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>berkeley_marina</code></td>
+<td>Berkeley Marina (launch point; Dec 24 parking receipt)</td>
+<td>named in the 2020 opinion; OSM node via Nominatim</td>
+<td><strong>+3.35</strong></td>
+<td>+2.95 … +3.77</td>
+<td>+3.13</td>
+<td>3.10</td>
+</tr>
+<tr>
+<td><code>brooks_centre</code></td>
+<td>Brooks Island (OSM centroid)</td>
+<td>OSM via Nominatim</td>
+<td><strong>+34.23</strong></td>
+<td>+32.88 … +36.13</td>
+<td>+33.74</td>
+<td>34.18</td>
+</tr>
+<tr>
+<td><code>brooks_summit</code></td>
+<td>Brooks Island high point (DEM maximum on the island)</td>
+<td>located from the DEM itself</td>
+<td><strong>+48.55</strong></td>
+<td>+48.15 … +48.55</td>
+<td>+48.54</td>
+<td>48.54</td>
+</tr>
+<tr>
+<td><code>brooks_tiger_centre</code></td>
+<td>Centre of the TIGER island ring used in the earlier flat maps</td>
+<td>lies on the island's western tidal spit</td>
+<td><strong>-0.09</strong></td>
+<td>-0.10 … -0.09</td>
+<td>-0.09</td>
+<td>-0.09</td>
+</tr>
+<tr>
+<td><code>marina_entrance</code></td>
+<td>Berkeley Marina harbor entrance (waypoint)</td>
+<td>located from DEM water cells</td>
+<td><strong>-1.70</strong></td>
+<td>-1.77 … -1.60</td>
+<td>-1.97</td>
+<td>-0.01 (water, flattened)</td>
+</tr>
+<tr>
+<td><code>brooks_south_tip</code></td>
+<td>Brooks Island southern tip (Cheng's estimate, per opinion)</td>
+<td>TIGER ring, southernmost vertex</td>
+<td><strong>+0.76</strong></td>
+<td>+0.07 … +1.86</td>
+<td>+0.50</td>
+<td>0.77</td>
+</tr>
+<tr>
+<td><code>albany_bulb</code></td>
+<td>Albany Bulb (Feagin: most probable origin 'around the Albany Bulb')</td>
+<td>OSM via Nominatim</td>
+<td><strong>+13.58</strong></td>
+<td>+11.94 … +14.28</td>
+<td>+13.40</td>
+<td>12.72</td>
+</tr>
+<tr>
+<td><code>point_isabel</code></td>
+<td>Point Isabel (Laci's remains, Apr 14, 2003)</td>
+<td>OSM centroid of Point Isabel; exact recovery spot not given</td>
+<td><strong>+7.02</strong></td>
+<td>+6.45 … +7.50</td>
+<td>+7.03</td>
+<td>7.05</td>
+</tr>
+<tr>
+<td><code>conner_mark</code></td>
+<td>Conner, Apr 13, 2003: east shore ~1 mile from Brooks Island's tip</td>
+<td>DIRECTION-ONLY mark (precise point not given)</td>
+<td><strong>+2.53</strong></td>
+<td>+2.49 … +2.57</td>
+<td>+2.44</td>
+<td>2.52</td>
+</tr>
+<tr>
+<td><code>cheng_anchor</code></td>
+<td>Cheng: anchored 'between Brooks Island and Berkeley Marina'</td>
+<td>SCHEMATIC midpoint of tip and marina</td>
+<td><strong>-1.73</strong></td>
+<td>-1.74 … -1.72</td>
+<td>-1.70</td>
+<td>-0.01 (water, flattened)</td>
+</tr>
+<tr>
+<td><code>feagin_nw_brooks</code></td>
+<td>Feagin: body from Cheng's point would reach 'northwest of Brooks Island'</td>
+<td>SCHEMATIC point just off the island NW shore (DEM water cell)</td>
+<td><strong>-0.53</strong></td>
+<td>-0.75 … -0.29</td>
+<td>-0.58</td>
+<td>0.05 (water, flattened)</td>
+</tr>
+<tr>
+<td><code>richmond_marina_bay</code></td>
+<td>Richmond, Marina Bay yacht harbor (context only; Point Isabel is in Richmond)</td>
+<td>OSM via Nominatim</td>
+<td><strong>-5.94</strong></td>
+<td>-6.02 … -5.85</td>
+<td>-5.85</td>
+<td>0.05 (water, flattened)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Reported fishing area.</strong> The opinion places Peterson's reported fishing area only "near … Brooks Island", so no single point exists. I sampled a schematic band 0.9–1.6 km from the island centroid, water cells only (513,697 cells): median <strong>-1.8 m</strong>, 10th–90th percentile -5.6 to -0.7 m, deepest -12.8 m. The deepest cells are in the dredged Richmond harbor channel north-west of the island.</p>
+<p><strong>Placement change from the flat maps.</strong> The flat maps put Brooks Island at the centre of the TIGER island ring (−122.36235, 37.8978). On the DEM that point is the island's western tidal spit (−0.09 m). The topo run uses the OSM centroid (+34.2 m), which is on the island itself; the island's DEM high point is +48.6 m. Cheng's anchor, "between Brooks Island and Berkeley Marina", is drawn as the midpoint of the south tip and the marina (schematic).</p>
+<p><strong>Schematic paths, with heights sampled from the DEM along each one (60 samples per path; no currents computed).</strong></p>
+<table>
+<thead>
+<tr>
+<th>schematic path</th>
+<th>how it is drawn (from the source description)</th>
+<th>length (km)</th>
+<th>DEM along path: min / median / max (m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>boat_route</code></td>
+<td>Marina to the reported fishing area 'near Brooks Island': marina node -&gt; basin -&gt; harbor entrance -&gt; open water -&gt; 0.5 km off the south tip (waypoints on DEM water cells; no GPS track exists in the sources)</td>
+<td>4.16</td>
+<td>-2.9 / -2.0 / 3.8</td>
+</tr>
+<tr>
+<td><code>cheng</code></td>
+<td>Cheng at trial: anchored between Brooks Island and the marina, migrated to the recovery shore (schematic arc)</td>
+<td>1.76</td>
+<td>-1.8 / -1.7 / -1.3</td>
+</tr>
+<tr>
+<td><code>feagin</code></td>
+<td>Feagin (Exh. 3): embayment flow 'nearly always counter-clockwise'; a body from Cheng's point would reach 'northwest of Brooks Island'. Drawn as a counter-clockwise loop from Cheng's schematic point along the east shore and back west along the Richmond side (waypoints on DEM water cells; Feagin's model output is not reproduced; no vectors)</td>
+<td>5.81</td>
+<td>-12.7 / -1.6 / -0.5</td>
+</tr>
+</tbody>
+</table>
+<figure><img src='peterson_pass/maps/fig_topo3d_views.png' class='wide' alt='3-D topo views'><figcaption class='caption'>3-D topo map 1 · <code>/workspace/oroboro-research/state_summary/peterson_pass/maps/fig_topo3d_views.png</code>. Real CUDEM surface (rendered at ≈ 22–27 m from the 1/9″ grid) in four views: SW oblique, NW oblique and near-plan at <b>vertical exaggeration 10×</b>; low view from the south at <b>25×</b> with land clipped at 40 m. Each sourced place sits on a drop pin from its sampled DEM height (labels give the height; 'schem.' = schematic point). Paths are draped at their DEM-sampled heights. Dotted ring = schematic fishing band. Axes in km, UTM 10N.</figcaption></figure>
+
+<figure><img src='peterson_pass/maps/fig_topo3d_embayment.png' class='wide' alt='Embayment zoom'><figcaption class='caption'>3-D topo map 2 · <code>/workspace/oroboro-research/state_summary/peterson_pass/maps/fig_topo3d_embayment.png</code>. The embayment between Berkeley Marina, Brooks Island, Albany Bulb and Point Isabel at <b>vertical exaggeration 60×</b>, land clipped at +12 m so the shallow floor reads. Two opposite views.</figcaption></figure>
+
+<figure><img src='peterson_pass/maps/fig_topo_profiles.png' class='wide' alt='Profiles'><figcaption class='caption'>Path profiles · <code>/workspace/oroboro-research/state_summary/peterson_pass/maps/fig_topo_profiles.png</code>. DEM heights sampled along each schematic path. The spike at 0.5 km on the boat route is the drawn line clipping the marina breakwater (+3.8 m): the line is schematic, not a navigable track. The −12.7 m trough near the end of the Feagin loop is the dredged Richmond harbor channel.</figcaption></figure>
+
+<h2 class="pb">6. Overlay stage: the composite map and timeline the paths ride on</h2>
+<p>These are the flat overlays from the earlier run, kept because they hold the dated events and the scientific-claim deltas. Section 5 now supersedes them for <em>where</em> things sit. In hub terms, the overlay anchors (<code>G.*</code> places, <code>TL.*</code> time windows) are Nexus entries with no claim of their own: they recombine ledger entries that share a place or a window, through neutral co-location edges.</p>
+<figure><img src='peterson_pass/maps/fig_geo_map.png' class='wide' alt='Geographic base map'><figcaption class='caption'>Flat base map (earlier) · <code>/workspace/oroboro-research/state_summary/peterson_pass/maps/fig_geo_map.png</code>. Water: U.S. Census TIGER/Line 2023 AREAWATER (public domain). Places: © OpenStreetMap contributors (ODbL) via Nominatim. Points only where a source names the place, all approximate. Dashed ring around Brooks Island is **schematic, from the opinion's phrase 'near … Brooks Island'**. Cheng and Feagin arrows are **schematic, from description in Exh. 3 / the Order**; no currents are computed or invented. Measured between named reference points on this map: marina to Point Isabel 2.3 mi; Brooks Island south tip to Point Isabel 1.5 mi. The warehouse and residence (Modesto) are off the map.</figcaption></figure>
+
+<figure><img src='peterson_pass/maps/fig_overlay_geo.png' class='wide' alt='Overlay 1'><figcaption class='caption'>Overlay 1 · <code>/workspace/oroboro-research/state_summary/peterson_pass/maps/fig_overlay_geo.png</code>. Bay map with Berkeley Marina (launch point; Dec 24 parking receipt, Dec 28 dog work, January trips as chips), Brooks Island fishing area (schematic ring), the recovery sites (Point Isabel for Laci, direction-only mark for Conner), the Cheng and Feagin schematic overlays, the trial-evidence points, the pass-1 frustrated edge F1 and the scientific-claim deltas. The reference-point gap Brooks Island south tip ↔ Albany Bulb is 2.3 km (1.4 mi): map geometry only, not a body path. Warehouse and residence: Modesto, off map.</figcaption></figure>
+
+<figure><img src='peterson_pass/maps/fig_overlay_timeline.png' class='wide' alt='Overlay 2'><figcaption class='caption'>Overlay 2 · <code>/workspace/oroboro-research/state_summary/peterson_pass/maps/fig_overlay_timeline.png</code>. Timeline from Nov 2002: Frey calls/recordings, boat purchase and storage, vehicles/trailer, tarp/cover/umbrellas, recoveries, trial, post-conviction filings and rulings. Panel A2 shows the four stated dates for Conner's death side by side (pass-1 scientific-claim deltas). Red outline = endpoint of a pass-1 frustrated edge. Every event is listed with its source under the figure; the defense expert's interval is open-ended and was not given an end date.</figcaption></figure>
+
+<p><strong>Overlay anchors (pass-2 nodes).</strong> <code>G.*</code> are map features; <code>TL.*</code> are dated windows. They carry no claim of their own; each inherits the earliest origin date of its members, so drawing the map creates no 'novelty'. Edges to members are neutral (<code>colocated_space</code> / <code>colocated_time</code>, weight 0.4, labelled structural).</p>
+<table>
+<thead>
+<tr>
+<th>anchor</th>
+<th>what it ties together</th>
+<th>members</th>
+<th>on Bay map?</th>
+<th>pass-2 gate (warm)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>G.berkeley_marina</code></td>
+<td>Berkeley Marina (launch point; Dec 24 parking receipt, 12:54 pm)</td>
+<td>7</td>
+<td>yes</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>G.brooks_area</code></td>
+<td>Brooks Island area (Peterson's reported fishing area; Cheng's southern-tip estimate)</td>
+<td>4</td>
+<td>yes</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>G.laci_recovery</code></td>
+<td>Point Isabel (Laci's remains, Apr 14, 2003)</td>
+<td>5</td>
+<td>yes</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>G.conner_recovery</code></td>
+<td>East shore ~1 mile from Brooks Island's southern tip (Conner, Apr 13, 2003); precise point not given</td>
+<td>4</td>
+<td>yes</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>G.cheng_path</code></td>
+<td>Cheng schematic path: anchor point between Brooks Island and the marina, migrating to the recovery sites</td>
+<td>3</td>
+<td>yes</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>G.feagin_origin</code></td>
+<td>Feagin: most probable origin south of Point Isabel / Albany Bulb; counter-clockwise flow</td>
+<td>3</td>
+<td>yes</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>G.warehouse</code></td>
+<td>Peterson's leased warehouse, Modesto (about 90 miles from the marina) -- OFF the Bay map</td>
+<td>9</td>
+<td>no (Modesto)</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>G.home</code></td>
+<td>Peterson residence, Modesto -- OFF the Bay map</td>
+<td>5</td>
+<td>no (Modesto)</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>TL.w1_nov19_dec9</code></td>
+<td>Nov 19 - Dec 9, 2002 (event date)</td>
+<td>6</td>
+<td>n/a</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>TL.w2_dec20_24</code></td>
+<td>Dec 20 - 25, 2002 (event date)</td>
+<td>11</td>
+<td>n/a</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>TL.w3_dec26_31</code></td>
+<td>Dec 26 - 31, 2002 (event date)</td>
+<td>7</td>
+<td>n/a</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>TL.w4_jan2003</code></td>
+<td>Jan 2003 (event date)</td>
+<td>5</td>
+<td>n/a</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>TL.w5_apr2003</code></td>
+<td>Apr 2003 (event date)</td>
+<td>3</td>
+<td>n/a</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>TL.w6_trial2004</code></td>
+<td>Mar 2004 - Dec 2004 (trial) (record date)</td>
+<td>13</td>
+<td>n/a</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>TL.w7_2015_2020</code></td>
+<td>Nov 2015 - Oct 2020 (first petition, opinion) (record date)</td>
+<td>6</td>
+<td>n/a</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>TL.w8_2025_2026</code></td>
+<td>Aug 2025 - Apr 2026 (third petition, Order) (record date)</td>
+<td>19</td>
+<td>n/a</td>
+<td>B</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Dated events used</strong> (all from sources already in the node set; <code>None</code> = not retrieved):</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>date</th>
+<th>event</th>
+<th>source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2002-11-19</td>
+<td>Frey calls Peterson (3 calls); they meet Nov 20</td>
+<td>advocacy-hosted exhibit copy</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2002-12-07 to 2002-12-08</td>
+<td>Computer searches: boats, ramps, charts, currents</td>
+<td>Cal. Sup. Ct. 2020</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2002-12-09</td>
+<td>Boat purchased ($1,400 cash per seller via CNN); Frey told 'lost' wife</td>
+<td>opinion; CNN</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2002-12-20</td>
+<td>Laci visits warehouse; fishing items bought</td>
+<td>Order; opinion</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2002-12-23 to 2002-12-25</td>
+<td>Dec 23 PO box; 'Maine' calls to Frey (Dec 23, 25)</td>
+<td>opinion</td>
+</tr>
+<tr>
+<td>6</td>
+<td>2002-12-24</td>
+<td>Laci reported missing; marina parking receipt 12:54 pm; truck: umbrellas + tarp; boat/anchor at warehouse</td>
+<td>opinion; Modesto Bee</td>
+</tr>
+<tr>
+<td>7</td>
+<td>2002-12-27</td>
+<td>Search warrants: boat cover (gas odor, wet stain; concrete chunks) and blue tarp in sheds; umbrellas in yard</td>
+<td>opinion; Order; Modesto Bee</td>
+</tr>
+<tr>
+<td>8</td>
+<td>2002-12-28</td>
+<td>Dogs at the Berkeley Marina (one alerts; one finds no trail)</td>
+<td>opinion</td>
+</tr>
+<tr>
+<td>9</td>
+<td>2002-12-30</td>
+<td>Frey contacts police; agrees to tape calls</td>
+<td>opinion</td>
+</tr>
+<tr>
+<td>10</td>
+<td>2002-12-31</td>
+<td>Recorded call: 'Eiffel Tower'</td>
+<td>opinion; CNN</td>
+</tr>
+<tr>
+<td>11</td>
+<td>2003-01-05 to 2003-01-27</td>
+<td>Five Jan marina trips in different vehicles (Jan 5, 6, 9, 26, 27)</td>
+<td>opinion</td>
+</tr>
+<tr>
+<td>12</td>
+<td>2003-01-06</td>
+<td>Recorded call: Peterson tells Frey he was in Modesto</td>
+<td>CBS</td>
+</tr>
+<tr>
+<td>13</td>
+<td>2003-01-13 to 2003-01-29</td>
+<td>Lease notice (Jan 13); Laci's car traded (Jan 29)</td>
+<td>opinion</td>
+</tr>
+<tr>
+<td>14</td>
+<td>2003-04-12</td>
+<td>Car bought in mother's name, $3,600 cash</td>
+<td>opinion</td>
+</tr>
+<tr>
+<td>15</td>
+<td>2003-04-13 to 2003-04-14</td>
+<td>Conner (Apr 13) and Laci (Apr 14) recovered</td>
+<td>opinion</td>
+</tr>
+<tr>
+<td>16</td>
+<td>2003-04-18</td>
+<td>Arrest</td>
+<td>opinion; advocacy-hosted Court TV list</td>
+</tr>
+<tr>
+<td>17</td>
+<td>2004-03-01</td>
+<td>Jury selection begins</td>
+<td>opinion</td>
+</tr>
+<tr>
+<td>18</td>
+<td>2004-03-01 to 2004-11-12</td>
+<td>Trial period: Cheng, DeVore, dog handlers, Frey, boat seller testify (individual testimony dates not retrieved for all)</td>
+<td>opinion</td>
+</tr>
+<tr>
+<td>19</td>
+<td>2004-07-07</td>
+<td>Seller of the boat testifies</td>
+<td>advocacy-hosted transcript</td>
+</tr>
+<tr>
+<td>20</td>
+<td>2004-08-10 to 2004-08-16</td>
+<td>Frey testifies; recordings played</td>
+<td>CBS; CNN</td>
+</tr>
+<tr>
+<td>21</td>
+<td>2004-11-12</td>
+<td>Guilt verdict</td>
+<td>LA Times; advocacy-hosted sentencing transcript</td>
+</tr>
+<tr>
+<td>22</td>
+<td>2004-12-13</td>
+<td>Penalty verdict; sentence Mar 16, 2005</td>
+<td>LA Times</td>
+</tr>
+<tr>
+<td>23</td>
+<td>2015-11-23</td>
+<td>First habeas petition (fetal age; Cheng/hydrology)</td>
+<td>Order</td>
+</tr>
+<tr>
+<td>24</td>
+<td>2020-08-24</td>
+<td>Cal. Sup. Ct. opinion: guilt affirmed, death sentence reversed</td>
+<td>Justia/Cal. Sup. Ct.</td>
+</tr>
+<tr>
+<td>25</td>
+<td>2020-10-14</td>
+<td>First petition ruled on</td>
+<td>Order</td>
+</tr>
+<tr>
+<td>26</td>
+<td>2025-08-04</td>
+<td>Third petition (Doubilet, Feagin, Claim 12)</td>
+<td>Order</td>
+</tr>
+<tr>
+<td>27</td>
+<td>2026-04-27</td>
+<td>Judge Hill's Order denies the petition</td>
+<td>Order</td>
+</tr>
+</tbody>
+</table>
+<h2 class="pb">7. Recursive loop rerun with topo-placed coordinates: pass 1 and overlay pass 2</h2>
+<p><strong>What topo placement can touch.</strong> The hub reads place only through edges and lattice sites. Pass 1 is a pure ledger graph with no place, so topo placement <strong>cannot reach it</strong>. Pass 2 gets 6 new neutral <code>colocated_topo</code> edges: every pair of Bay anchors lying within 2.5 km of each other in real UTM distance. This is labelled glue, geometry only, not a drift path: <code>G.berkeley_marina</code>–<code>G.cheng_path</code> 2.23 km, <code>G.laci_recovery</code>–<code>G.conner_recovery</code> 0.94 km, <code>G.laci_recovery</code>–<code>G.cheng_path</code> 2.30 km, <code>G.laci_recovery</code>–<code>G.feagin_origin</code> 1.17 km, <code>G.conner_recovery</code>–<code>G.feagin_origin</code> 2.11 km, <code>G.cheng_path</code>–<code>G.feagin_origin</code> 1.19 km. <code>G.brooks_area</code> (OSM centroid) is more than 2.5 km from every other anchor, so it gets none.</p>
+<p><strong>Hub ledger for every topo-placed run</strong> (all from the run logs in <code>peterson_pass/topo/topo_pass_result.json</code>; every component ran every turn on all entries):</p>
+<div class="tw-hub">
+<table>
+<thead>
+<tr>
+<th>run</th>
+<th>loop turns; limit cycle</th>
+<th>Oasis admit / buffer / recycle</th>
+<th>frustrated edges</th>
+<th>mesh nodes / edges / Genesis components</th>
+<th>Nexus register / archive / Transcriber chronicles</th>
+<th>Sponge held</th>
+<th>relay isolations</th>
+<th>Levy total weight</th>
+<th>damper max pressure</th>
+<th>PrinciplesGate mods / vetoes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pass 1T</td>
+<td>40; period 10</td>
+<td>17 / 65 / 2</td>
+<td>2</td>
+<td>153 / 163 / 28</td>
+<td>85 / 40 / 40</td>
+<td>65</td>
+<td>40</td>
+<td>3289</td>
+<td>0.00</td>
+<td>0 / 0</td>
+</tr>
+<tr>
+<td>pass 2T warm</td>
+<td>17; period 4</td>
+<td>15 / 83 / 2</td>
+<td>2</td>
+<td>185 / 195 / 44</td>
+<td>101 / 17 / 17</td>
+<td>83</td>
+<td>17</td>
+<td>1666</td>
+<td>0.00</td>
+<td>0 / 0</td>
+</tr>
+<tr>
+<td>pass 2T cold</td>
+<td>25; period 6</td>
+<td>18 / 80 / 2</td>
+<td>2</td>
+<td>185 / 195 / 44</td>
+<td>101 / 25 / 25</td>
+<td>80</td>
+<td>25</td>
+<td>2456</td>
+<td>0.00</td>
+<td>0 / 0</td>
+</tr>
+<tr>
+<td>3-D L1T warm</td>
+<td>12; period 2</td>
+<td>14 / 84 / 2</td>
+<td>2</td>
+<td>166 / 223 / 25</td>
+<td>101 / 12 / 12</td>
+<td>84</td>
+<td>6</td>
+<td>1176</td>
+<td>0.00</td>
+<td>0 / 0</td>
+</tr>
+<tr>
+<td>3-D L1T cold</td>
+<td>17; period 2</td>
+<td>17 / 81 / 2</td>
+<td>2</td>
+<td>166 / 223 / 25</td>
+<td>101 / 17 / 17</td>
+<td>81</td>
+<td>8</td>
+<td>1673</td>
+<td>0.00</td>
+<td>0 / 0</td>
+</tr>
+<tr>
+<td>3-D L3D warm</td>
+<td>12; period 2</td>
+<td>14 / 84 / 2</td>
+<td>2</td>
+<td>159 / 227 / 18</td>
+<td>101 / 12 / 12</td>
+<td>84</td>
+<td>0</td>
+<td>1176</td>
+<td>0.00</td>
+<td>0 / 0</td>
+</tr>
+<tr>
+<td>3-D L3D cold</td>
+<td>17; period 2</td>
+<td>17 / 81 / 2</td>
+<td>2</td>
+<td>159 / 227 / 18</td>
+<td>101 / 17 / 17</td>
+<td>81</td>
+<td>1</td>
+<td>1673</td>
+<td>0.00</td>
+<td>0 / 0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Pass 1T:</strong> bit-identical to pass 1 (Levy weights and gates match exactly: True): 40 turns, limit cycle period 10, Oasis 17 / 65 / 2.</li>
+<li><strong>Pass 2T (warm start from pass 1T):</strong> 17 turns, period 4, Oasis 15 / 83 / 2. These are the same counts as pass 2, with <strong>no gate changes</strong>; Levy rank correlation with pass 2 is 0.9992. Cold start: 25 turns, period 6, Oasis 18 / 80 / 2, also with no gate changes against pass 2 cold (ρ = 0.9996).</li>
+<li><strong>Reading:</strong> the topo edges nudge the Levy weights of the recovery-shore, Cheng and Feagin anchors, but nothing crosses an Oasis threshold. The Nexus recombines exactly the same clusters.</li>
+</ul>
+<h2 class="pb">8. NaCl polarity mesh in 3-D on the terrain</h2>
+<p><strong>Lattice on real ground.</strong> The rock-salt lattice now uses <strong>real UTM 10N x/y in 1-km cells</strong>, finer than the earlier 2-km cells, as its spatial grid. Bay anchors sit in the cells their DEM-placed coordinates fall in: marina [8, 1], Brooks Island [5, 4], Point Isabel / Laci [7, 5], Conner mark [7, 6], Cheng anchor [7, 2], Feagin origin (Albany Bulb) [7, 3]. Modesto (warehouse, residence) is an off-DEM column, not to scale. Non-spatial entries (rulings, expert opinions) sit in a labelled document band, and the time windows on a spine. Placement is parity-matched: each entry takes the nearest free site whose rock-salt charge equals its mesh charge from pass 2T.</p>
+<ul>
+<li><strong>L1T, z = time window w1…w8.</strong> 66 lattice bonds. 68 entries moved to satisfy parity (mean 0.95 cells, max 2 ≈ 2 km).</li>
+<li><strong>L3D, the depth-aware variant: z = DEM height band at the entry's anchor</strong>, not time. Bands: 0 below −3 m · 1 −3 to −1 m · 2 −1 to +1 m · 3 +1 to +10 m · 4 above +10 m. Document band and spine keep z = time window, and they never bond to the spatial columns (an empty column separates them). 84 bonds; 76 entries moved (mean 1.13, max 2). Bay anchor bands: Cheng anchor band 1 (−1.7 m water); marina, Point Isabel and the Conner mark band 3 (shore land); Albany Bulb and Brooks Island band 4.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>quantity</th>
+<th>earlier 3-D L1 (2-km cells, flat)</th>
+<th><strong>L1T</strong> (1-km real grid, z = time)</th>
+<th><strong>L3D</strong> (z = depth band)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>loop turns; limit cycle (warm)</td>
+<td>25; period 8</td>
+<td>12; period 2</td>
+<td>12; period 2</td>
+</tr>
+<tr>
+<td>Oasis admit / buffer / recycle (warm; cold)</td>
+<td>14 / 84 / 2; 16 / 82 / 2</td>
+<td>14 / 84 / 2; 17 / 81 / 2</td>
+<td>14 / 84 / 2; 17 / 81 / 2</td>
+</tr>
+<tr>
+<td>lattice bonds</td>
+<td>68</td>
+<td>66</td>
+<td>84</td>
+</tr>
+<tr>
+<td>frustrated edges (her BFS)</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>frustrated short loops (≤ 6) / all</td>
+<td>4 / 334</td>
+<td>4 / 331</td>
+<td>9 / 378</td>
+</tr>
+<tr>
+<td>frustration index (upper bound)</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>frustrated unit plaquettes</td>
+<td>0 of 13</td>
+<td>0 of 13</td>
+<td>0 of 15</td>
+</tr>
+<tr>
+<td>locked-consensus clusters (largest)</td>
+<td>23 (77)</td>
+<td>25 (75)</td>
+<td>18 (83)</td>
+</tr>
+<tr>
+<td>relay clusters; top hub (share)</td>
+<td>13; <code>D.da</code> (0.244)</td>
+<td>10; <code>D.da</code> (0.280)</td>
+<td>8; <code>P.feagin</code> (0.259)</td>
+</tr>
+<tr>
+<td>Levy rank correlation vs earlier L1 (warm; cold)</td>
+<td>1</td>
+<td>0.94; 0.93</td>
+<td>0.92; 0.93</td>
+</tr>
+<tr>
+<td>Oasis gate changes vs earlier L1 (warm; cold)</td>
+<td>—</td>
+<td>0; 1 (<code>D.order_feagin</code> buffer→commit)</td>
+<td>0; 1 (<code>D.order_feagin</code> buffer→commit)</td>
+</tr>
+<tr>
+<td>contradict pairs lattice-adjacent / same layer (of 27)</td>
+<td>12 / 15</td>
+<td>10 / 15</td>
+<td>10 / 15</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Where the frustrated knots sit on the ground.</strong>
+- <strong>Knot 1</strong> (<code>T.cheng</code> ↔ <code>P.feagin15</code>, a 2-cycle) sits in the <strong>Point Isabel / Laci-recovery column</strong> (cell [7, 5]) in L1T, at windows w6 and w7: directly above a shore cell at +7 m. Under L3D both fall into band 3 (shore land) and the knot is pulled 2 cells west by parity.
+- <strong>Knot 2</strong> (the cement trio <code>T.cement</code>, <code>T.cement_workbench</code>, <code>T.cement_trailer</code>) sits in the <strong>Modesto column, off the Bay DEM</strong>.</p>
+<p>Neither knot sits over water. The mesh's frustration is in the recovery-shore column and the Modesto column, not along any water path. Further frustrated loops (2 more in L1T, 7 in L3D) all pass through the cement knot via lattice bonds and add <strong>no independent frustration</strong> (index stays 2). The perfect lattice has no frustrated plaquettes.</p>
+<figure><img src='peterson_pass/maps/fig_topo_lattice_L1T.png' class='wide' alt='L1T on terrain'><figcaption class='caption'>3-D mesh on terrain 1 · <code>/workspace/oroboro-research/state_summary/peterson_pass/maps/fig_topo_lattice_L1T.png</code>. L1T: lattice sites (orange Na +1, blue Cl −1) on the real 1-km UTM grid, with layers w1…w8 stacked above the CUDEM terrain (VE 10×, land clipped at 60 m; layer spacing is not a height). Gray = lattice bonds; magenta = frustrated knots; dotted drop lines from the anchor cells to the DEM surface.</figcaption></figure>
+
+<figure><img src='peterson_pass/maps/fig_topo_lattice_L3D.png' class='wide' alt='L3D on terrain'><figcaption class='caption'>3-D mesh on terrain 2 · <code>/workspace/oroboro-research/state_summary/peterson_pass/maps/fig_topo_lattice_L3D.png</code>. L3D, the depth-aware variant: z = DEM height band of each entry's anchor (0 below −3 m … 4 above +10 m), drawn as layers above the terrain.</figcaption></figure>
+
+<figure><img src='peterson_pass/maps/fig_3d_L1_views.png' class='wide' alt='earlier L1'><figcaption class='caption'>Earlier 3-D mesh (flat 2-km grid), kept for comparison · <code>/workspace/oroboro-research/state_summary/peterson_pass/maps/fig_3d_L1_views.png</code>.</figcaption></figure>
+
+<h2 class="pb">9. Path-trace reading: how the components move and recombine the evidence in space</h2>
+<p>This is armchair tracing, not argument: these are the paths the sources describe, set on the real floor, and what the hub does with them.</p>
+<ol>
+<li><strong>Launch to fishing area.</strong> The Genesis ledger has the marina parking receipt on Dec 24 (<code>G.berkeley_marina</code>, a land point at +3.4 m). The schematic route leaves the basin through the harbor entrance (−1.7 m) and crosses 4.2 km of open embayment to the water off Brooks Island's south tip. Along the whole crossing the DEM is shallow: median -2.0 m, deepest -2.9 m (NAVD88). The reported fishing band around the island has a median of -1.8 m. The Nexus registers the January marina trips and dog-search items on the same anchor; the time spine separates them into w2–w4.</li>
+<li><strong>Cheng's path.</strong> Cheng's anchor point, between Brooks Island and the marina, falls on a water cell at <strong>-1.7 m</strong>. His described migration to the recovery shore is 1.8 km over a flat floor of -1.8 to -1.3 m: on the DEM there is no channel or ridge along that line. The path ends on the Point Isabel shore (+7.0 m at the OSM centroid; the exact recovery spot is not given). The Conner mark, about a mile from the tip and direction-only, falls on shore land at +2.5 m, 0.94 km from Point Isabel (that is the shortest topo edge).</li>
+<li><strong>Feagin's path.</strong> Feagin's most probable origin, around the Albany Bulb, is a land point at +13.6 m; the origin zone is the water just south of it. His counter-clockwise embayment flow, drawn from Cheng's point up the east shore and back west along the Richmond side, runs 5.8 km at a median of -1.6 m. Near its end it crosses the one deep feature on any drawn path: the <strong>dredged Richmond harbor channel (to -12.7 m)</strong>. It ends just off the island's north-west shore (-0.5 m).</li>
+<li><strong>How the mesh carries the two readings.</strong> <code>T.cheng</code> and <code>P.feagin</code> are a contradict pair that locks across charge, so it is not frustrated. The frustration is the <em>partial</em> 2015 agreement (<code>P.feagin15</code>), and on the lattice it stacks over the recovery shore. Delta reconciliation inverts the lattice; the knot survives and nothing is resolved. Oasis admits Feagin's 2025 entry (<code>P.feagin</code>) and buffers Cheng's trial entry, his declaration and the 2015 Feagin entry in the Sponge. The Order's Feagin ruling is buffered too, and flips to admit only in the cold-start lattice runs. Admission follows salience, which is driven by recency (labelled glue): later entries rank as more novel. It is not a weighing of the two readings.</li>
+<li><strong>Recombination in space.</strong> In pass 2T the Nexus links the recovery shore, Albany Bulb and the Cheng anchor through short topo edges (0.9–2.3 km) into one shoreline group. Brooks Island stays on its own (more than 2.5 km from every other anchor). The Modesto column (warehouse, residence, cement, trailer, tarp and cover entries) is about 90 miles away and joins the Bay columns only through time windows and ledger edges. On the lattice, bonds fuse the locked consensus into one giant group (75 entries in L1T, 83 in L3D). That is adjacency under the rock-salt rule, not agreement between sources.</li>
+<li><strong>Depth-aware lattice.</strong> In L3D only one Bay anchor sits in a water band: Cheng's anchor, band 1. Every sourced recovery or landing place is a shore or land cell (bands 3–4), and the fishing area is described only as "near" an island whose centroid stands 34 m high. The depth layer separates the <em>water-side</em> schematic points from the <em>shore-side</em> sourced points; the sources themselves place no evidence item at a measured depth.</li>
+</ol>
+<h2 class="pb">10. What changed versus the previous runs</h2>
+<table>
+<thead>
+<tr>
+<th>aspect</th>
+<th>before (flat maps, 2-km lattice)</th>
+<th>now (DEM-placed, 1-km real grid)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>terrain</td>
+<td>flat TIGER water mask; no heights</td>
+<td>NOAA CUDEM 1/9″ topobathy surface, cross-checked against NCEI SF Bay 1/3″ and USGS 3DEP 1 m; every point and path sampled</td>
+</tr>
+<tr>
+<td>Brooks Island point</td>
+<td>TIGER ring centre (on the tidal spit, −0.09 m)</td>
+<td>OSM centroid (+34.2 m)</td>
+</tr>
+<tr>
+<td>Cheng anchor-node position</td>
+<td>south tip (+0.8 m)</td>
+<td>midpoint "between Brooks Island and Berkeley Marina" (−1.7 m water), schematic</td>
+</tr>
+<tr>
+<td>Feagin path</td>
+<td>arrow near the tip</td>
+<td>counter-clockwise loop on DEM water cells, crossing the Richmond channel</td>
+</tr>
+<tr>
+<td>pass 1</td>
+<td>40 turns, period 10, Oasis 17 / 65 / 2</td>
+<td>identical (topo cannot reach a ledger graph without place)</td>
+</tr>
+<tr>
+<td>pass 2 (warm)</td>
+<td>17 turns, period 4, Oasis 15 / 83 / 2</td>
+<td>17 turns, period 4, Oasis 15 / 83 / 2; +6 topo edges; 0 gate changes; ρ = 0.999</td>
+</tr>
+<tr>
+<td>3-D mesh L1 (warm)</td>
+<td>25 turns, period 8; 2 frustrated; index 2; 23 locked clusters</td>
+<td>L1T 12 turns, period 2; 2 frustrated; index 2; 25 locked clusters; ρ = 0.94; 0 gate changes (warm), 1 (cold: <code>D.order_feagin</code> buffer→admit)</td>
+</tr>
+<tr>
+<td>Laci / Conner recovery</td>
+<td>shared one 2-km cell</td>
+<td>separate 1-km cells, 0.94 km apart</td>
+</tr>
+<tr>
+<td>new variant</td>
+<td>—</td>
+<td>L3D depth-aware lattice: same 2 frustrated edges, index 2, 9 frustrated short loops (all through the cement knot)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The bottom line on change.</strong> Setting the evidence on real ground changes the geometry of the trace a lot, and the hub's verdict-free state very little:
+- The same two frustrated knots appear.
+- The loop still ends in limit cycles.
+- Oasis admits 14–18 entries and buffers about 80; nothing is recycled beyond 1–2.
+- No contradiction is closed.</p>
+<h2 class="pb">11. Limits, flags, open items, and file paths</h2>
+<ul>
+<li><strong>DEM limits.</strong> CUDEM bathymetry in shallow bays merges surveys of different dates; heights are NAVD88, not tide-referenced, so the water depth at a given hour is not known. Rendering is resampled to ≈ 22–27 m, while point values are native. 3DEP gives no water depths.</li>
+<li><strong>Place limits.</strong> Point Isabel is an OSM centroid (exact recovery spot not given); the Conner mark is direction-only; Cheng's anchor, the Feagin end point, the fishing band and all three paths are schematic. The boat route clips the marina breakwater, which shows it is not a track.</li>
+<li><strong>No drift is computed.</strong> No current vectors, tides, winds or body behaviour; the Feagin and Cheng paths restate the sources' words. Model results in the sources (Cheng's estimate, Feagin's Delft3D) are cited, not reproduced.</li>
+<li><strong>Hub glue.</strong> The Oasis features, the co-location, topo and lattice edges, the lattice geometry, the 1-km cell and the depth bands are mine. Warm and cold starts reach different limit cycles. BFS frustration depends on traversal order, so loop parity and the index bound are given with it.</li>
+<li><strong>Flags carried from the ledger.</strong> Advocacy-hosted copies are flagged per entry. Unconfirmed: the appeal filing after the Apr 27, 2026 Order, the "over 300 calls" count, and DeVore's own trial statement on his data basis. Internal difference: cement debris, trailer vs workbench (the Order).</li>
+<li><strong>Never opened or included:</strong> the exposed key in <code>sky-ari-ai</code>, and the other items Caitlyn asked to keep out.</li>
+</ul>
+<p><strong>Files (all under <code>/workspace/oroboro-research/state_summary/</code>).</strong>
+- This PDF: <code>Oroboro_Peterson_PathTrace_3DTopo_2026-11-28.pdf</code> (+ <code>.md</code>, <code>.html</code>), built by <code>build_pathtrace.py</code>.
+- Prior PDFs kept unchanged: <code>Oroboro_State_Summary_2026-11-28.pdf</code>, <code>Oroboro_3D_Mesh_Addendum_2026-11-28.pdf</code>.
+- DEM and samples: <code>peterson_pass/topo/ncei19_n38x00_w122x50_2022v1.tif</code> (CUDEM tile), <code>topo/topo_samples.json</code> (all point and path samples), <code>topo/cudem_subset.npy</code> and <code>cudem_subset_meta.json</code>; code <code>peterson_pass/topo_dem.py</code>.
+- Runs: <code>peterson_pass/topo_pass.py</code> → <code>topo/topo_pass_result.json</code>, <code>topo/topo_pass_log.txt</code>. <code>peterson_pass.py</code> gained an <code>extra=</code> edge option and the <code>colocated_topo</code> weight; defaults are unchanged, so pass 1 reproduces exactly.
+- Figures: <code>peterson_pass/make_topo_figs.py</code> → <code>maps/fig_topo3d_views.png</code>, <code>fig_topo3d_embayment.png</code>, <code>fig_topo_profiles.png</code>, <code>fig_topo_lattice_L1T.png</code>, <code>fig_topo_lattice_L3D.png</code>. Earlier maps are reused from <code>maps/</code>.</p>
+<h3>Appendix: full ledger register (all 100 entries with sources)</h3>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>domain</th>
+<th>role</th>
+<th>text</th>
+<th>sources</th>
+<th>p1→p2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T.boat_buy</code></td>
+<td>trial</td>
+<td>record</td>
+<td>Boat bought Dec 9, 2002 without its anchors; never registered; purchase not mentioned to family or friends (opinion's summary of prosecution evidence).</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.boat_search</code></td>
+<td>trial</td>
+<td>record</td>
+<td>Computer searches Dec 7-8, 2002: boats for sale, boat ramps, nautical charts, currents and maps incl. the Brooks Island area (prosecution evidence per opinion).</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>R→R</td>
+</tr>
+<tr>
+<td><code>T.anchor</code></td>
+<td>trial</td>
+<td>record</td>
+<td>A 'homemade anchor' made of concrete seen in the boat at the warehouse on Dec 24; no long rope.</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.cement</code></td>
+<td>trial</td>
+<td>record</td>
+<td>Chunks of concrete in the boat cover; small chunks of cement and a claw hammer with cement powder in the truck bed.</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.cement_trailer</code></td>
+<td>trial</td>
+<td>record</td>
+<td>Order (p.46-47, as OCR'd): concrete debris in the boat cover 'matched both the homemade boat anchor and the concrete debris on his flatbed trailer'.</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.cement_workbench</code></td>
+<td>trial</td>
+<td>record</td>
+<td>Order (p.113, as OCR'd) and DA fact sheet: debris in the cover 'consistent with' the anchor and cement debris on a makeshift workbench at the warehouse.</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/PetersonFactSheet07.16.26.pdf">DA fact sheet</a></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>T.hair</code></td>
+<td>trial</td>
+<td>record</td>
+<td>Hair clamped in pliers under the boat seat; mtDNA of a fragment matched a reference sample from Sharon (Laci's mother), i.e. same maternal lineage; did not match Peterson. mtDNA shows mater…</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.frey_lies</code></td>
+<td>trial</td>
+<td>record</td>
+<td>Peterson told Frey he had never been married; Dec 15 said he would be in Europe; Dec 23 rented a private mailbox and called claiming to be in Maine; Dec 25 and Jan 3 denied an affair to pol…</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.first_holiday</code></td>
+<td>trial</td>
+<td>record</td>
+<td>Dec 9: Peterson told Frey he had been married but had 'lost' his wife and the holidays would be his first without her (Frey's account in opinion); Order (p.47) says this was the same day as…</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.fishing_story</code></td>
+<td>trial</td>
+<td>record</td>
+<td>Asked what he was fishing for he gave a blank look; angler-expert Cuanang testified Brooks Island was the wrong place for sturgeon; Peterson said he had never fished the Bay before.</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.marina_trips</code></td>
+<td>trial</td>
+<td>record</td>
+<td>GPS/surveillance showed at least five January trips (~90 miles each way) from Modesto to the Berkeley Marina, each in a different vehicle, short stays.</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.post_actions</code></td>
+<td>trial</td>
+<td>record</td>
+<td>After Dec 24: sold Laci's car (Jan 29), terminated warehouse lease, discussed selling house, converted nursery to storage; Apr 12 bought a car in his mother's name; at arrest ~$15,000 cash …</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.april_explain</code></td>
+<td>trial</td>
+<td>challenge</td>
+<td>Defense explanations at trial: mother's name used at her suggestion; cash reimbursed by his mother; brother's licence for golf-club discount.</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.dog_marina</code></td>
+<td>trial</td>
+<td>record</td>
+<td>Trailing dog Trimble, given Laci's sunglasses at the Berkeley Marina on Dec 28, alerted along a path that ended at the water.</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.dog_limits</code></td>
+<td>trial</td>
+<td>record</td>
+<td>Limits stated by the courts: trial judge excluded all other dog-scent evidence for lack of foundation and independent corroboration, admitting only the marina trailing; gasoline can make tr…</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.dog_defense</code></td>
+<td>trial</td>
+<td>challenge</td>
+<td>Defense handler's dog (T.J.), given Laci's slipper at the marina on Dec 28, 'discovered no scent trail'.</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.cheng</code></td>
+<td>trial</td>
+<td>record</td>
+<td>Dr. Ralph Cheng (USGS hydrologist): estimated a location for Conner near the southern tip of Brooks Island, no likely location for Laci; divers at the target found nothing relevant.</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.bodies</code></td>
+<td>trial</td>
+<td>record</td>
+<td>Apr 13-14, 2003: Conner found about a mile from Brooks Island's southern tip; Laci found at Point Isabel, south of Conner; no cause of death determinable for Laci.</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.devore</code></td>
+<td>trial</td>
+<td>record</td>
+<td>Dr. Greggory DeVore: from post-mortem bone growth estimated Conner's death between Dec 21 and Dec 24, 2002, average Dec 23.</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.defense_ga</code></td>
+<td>trial</td>
+<td>challenge</td>
+<td>Defense expert at trial: from ultrasounds and other evidence, Conner lived until after Christmas.</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.burglary_def</code></td>
+<td>trial</td>
+<td>challenge</td>
+<td>Defense third-party theory: a burglary on the Petersons' street that week; a stranger asking for money; police follow-up questioned.</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.no_forced</code></td>
+<td>trial</td>
+<td>record</td>
+<td>Police found no forced entry at the house; nothing missing except one pair of earrings.</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.clothing</code></td>
+<td>trial</td>
+<td>record</td>
+<td>Remains' residual fabric consistent with light capris (Amy's recollection); inconsistent with Peterson's account of black pants.</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.boat_stability</code></td>
+<td>trial</td>
+<td>record</td>
+<td>Prosecution introduced the boat maker's stability tests and photographs of a DA's-office employee at similar stage of pregnancy fitting in the boat.</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.boat_video</code></td>
+<td>trial</td>
+<td>challenge</td>
+<td>Defense video of a weighted-dummy demonstration in which the boat sank was excluded by the trial court (upheld in 2020).</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.finances</code></td>
+<td>trial</td>
+<td>record</td>
+<td>Prosecution: expenses high relative to income; company never profitable; Laci's inherited jewelry appraised at over $100,000.</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.finances_def</code></td>
+<td>trial</td>
+<td>challenge</td>
+<td>Defense financial expert: the company and the Petersons were reasonably financially healthy.</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>T.verdict</code></td>
+<td>trial</td>
+<td>context</td>
+<td>Jury convicted (1st-degree murder of Laci, 2nd-degree of Conner); Cal. Supreme Court (Aug 24, 2020) affirmed guilt-phase judgment and reversed the death sentence.</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>F.nov19_records</code></td>
+<td>phone</td>
+<td>record</td>
+<td>Frey's cell records (Def. Exh. 5O) and the Jacobson chart (People's 207F), as reproduced on an advocacy-hosted page, show Frey called Peterson three times on Nov 19, 2002 before they met No…</td>
+<td><a href="http://www.pwc-sii.com/Research/Amber/AmberTimeline.htm">Frey timeline (advocacy-hosted)</a></td>
+<td>R→R</td>
+</tr>
+<tr>
+<td><code>F.call_records</code></td>
+<td>phone</td>
+<td>record</td>
+<td>Exhibits listed: People's 207F (chart of all Peterson-Frey calls); Defense 5O (84-page Frey cell record, Nov 1, 2002-Feb 24, 2003); Defense 5N (65 calls Frey placed to a Fresno PD detective…</td>
+<td><a href="http://www.pwc-sii.com/Research/Amber/AmberTimeline.htm">Frey timeline (advocacy-hosted)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>F.frey_cell_only</code></td>
+<td>phone</td>
+<td>record</td>
+<td>Frey testified her cell phone was her only phone in Nov 2002 (no home phone).</td>
+<td><a href="https://pwc-sii.com/CourtDocs/Transcripts/Frey.htm">Frey transcript (advocacy-hosted)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>F.police_contact</code></td>
+<td>phone</td>
+<td>record</td>
+<td>Dec 30, 2002: Frey contacted police after a friend told her Peterson was connected to the disappearance; she agreed to cooperate and tape future calls.</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://scottpetersonappeal.org/uploads/2/4/8/2/24829415/petersonhabeas.pdf">2015 petition (advocacy-hosted)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>F.recorder</code></td>
+<td>phone</td>
+<td>record</td>
+<td>Police-supplied recording device; AP/CBS report 'more than 300 calls' recorded; the Jacobson chart lists roughly three dozen calls entered as exhibits (Dec 16, 2002-Feb 19, 2003).</td>
+<td><a href="https://www.cbsnews.com/news/peterson-tapes-amber-grills-scott/">CBS Amber grills</a>; <a href="http://www.pwc-sii.com/Research/Amber/AmberTimeline.htm">Frey timeline (advocacy-hosted)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>F.maine_calls</code></td>
+<td>phone</td>
+<td>record</td>
+<td>Dec 23 Peterson called Frey claiming to be in Maine duck hunting; again Christmas Day 'supposedly still from Maine' (opinion).</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>F.nye_paris</code></td>
+<td>phone</td>
+<td>record</td>
+<td>Dec 31, 2002 recorded call(s): Peterson said he was near the Eiffel Tower at a New Year's celebration (transcript of a 3:05 pm call; also a call before the vigil per CNN/opinion); played at…</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://pwc-sii.com/CourtDocs/Exhibits/P-195D.htm">P-195D (advocacy-hosted)</a>; <a href="https://www.cbsnews.com/news/tale-of-the-peterson-tapes/">CBS Peterson tapes</a>; <a href="https://www.cnn.com/2004/LAW/08/11/peterson.ctv/index.html">CNN 8/11/04</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>F.jan6_admission</code></td>
+<td>phone</td>
+<td>record</td>
+<td>Jan 6, 2003 recorded call: Peterson told Frey he was married and had been in Modesto the whole time; per CBS, 'I have lied to you that I've been traveling'.</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://www.cbsnews.com/news/peterson-tapes-amber-grills-scott/">CBS Amber grills</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>F.recorded_admission</code></td>
+<td>phone</td>
+<td>record</td>
+<td>Order (p.46-47) cites 'his recorded statement to Frey admitting that he told her weeks prior to Laci's disappearance that he had lost his wife'. Which recorded call is meant is not identifi…</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>F.wiretap</code></td>
+<td>phone</td>
+<td>record</td>
+<td>Authorized wiretap of Peterson's phone: evidence he took days to follow up on a Washington sighting while telling others he had done so at once (opinion). Warrant date Jan 10, 2003 appears …</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="http://www.pwc-sii.com/Research/Amber/AmberTimeline.htm">Frey timeline (advocacy-hosted)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>F.motive_closing</code></td>
+<td>phone</td>
+<td>challenge</td>
+<td>Prosecutor's closing, as quoted in the 2015-era defense petition: 'I don't think [Scott] killed Laci Peterson to go marry Amber Frey' (109 RT 20209); Frey represented 'freedom'.</td>
+<td><a href="https://scottpetersonappeal.org/uploads/2/4/8/2/24829415/petersonhabeas.pdf">2015 petition (advocacy-hosted)</a>; <a href="http://www.pwc-sii.com/Research/Amber/AmberTimeline.htm">Frey timeline (advocacy-hosted)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>F.advocacy_claim</code></td>
+<td>phone</td>
+<td>challenge</td>
+<td>Advocacy compilation argues: 'The State also failed to produce any incriminating statements made by Scott to Amber.' (a characterization, not a court finding)</td>
+<td><a href="http://www.pwc-sii.com/Research/Amber/AmberTimeline.htm">Frey timeline (advocacy-hosted)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>D.order_frey</code></td>
+<td>disposition</td>
+<td>disposition</td>
+<td>Order (p.47): Peterson's statements predicting Laci's disappearance were 'powerful evidence of pre-planning'; lies about the affair 'evidence of consciousness of guilt'.</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a>; <a href="https://www.stanislaus-da.org/pdf/news/2026/press-release-05-12-2026-SPeterson.pdf">DA press release</a></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>P.hab2015</code></td>
+<td>claim</td>
+<td>challenge</td>
+<td>First habeas petition filed Nov 23, 2015 in the Cal. Supreme Court (fetal-age and Cheng/hydrology claims supported by Jeanty, Feagin and Cheng declarations).</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>P.hab2015_ruling</code></td>
+<td>claim</td>
+<td>disposition</td>
+<td>Cal. Supreme Court ruled on the first petition on Oct 14, 2020 (case S230782); the Order says it 'reviewed and rejected' the fetal-age and Cheng claims on the merits. I did not read that 20…</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>P.jeanty</code></td>
+<td>claim</td>
+<td>challenge</td>
+<td>Dr. Jeanty's 2015-petition declaration (as described in the Order): DeVore used the incorrect formula; with the 'correct' formula death was Jan 3, 2003; he could have so testified at trial.</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>P.devore_1984</code></td>
+<td>claim</td>
+<td>challenge</td>
+<td>Claim: DeVore relied on equations from a 1984 article (Jeanty et al.) from a 1979-80 cross-sectional study (Doubilet Exh. 1); the Order says Jeanty said the formula came from one 1984 study…</td>
+<td><a href="https://www.scottpetersonappeal.org/uploads/2/4/8/2/24829415/volume_1_-_exhibits_1-2_redacted_[file_stamped]_-_copy_2.pdf">Exh. 1 Doubilet</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>P.doubilet</code></td>
+<td>claim</td>
+<td>challenge</td>
+<td>Dr. Peter Doubilet declaration (Claim 1): newer fetal-growth studies place Conner's death between Dec 28, 2002 and Jan 5, 2003, versus DeVore's Dec 23.</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a>; <a href="https://www.scottpetersonappeal.org/uploads/2/4/8/2/24829415/volume_1_-_exhibits_1-2_redacted_[file_stamped]_-_copy_2.pdf">Exh. 1 Doubilet</a>; <a href="https://www.latimes.com/california/story/2025-07-09/why-is-the-innocence-project-trying-to-free-scott-peterson">LA Times 7/9/25</a></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>P.doubilet_same</code></td>
+<td>claim</td>
+<td>disposition</td>
+<td>Order: Doubilet's opinion 'mostly reiterate[s] or at best elaborate[s]' Jeanty's; Doubilet acknowledges Jeanty's conclusion is similar; petitioner's reply says it is 'the underlying scienti…</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>P.devore_leaf</code></td>
+<td>claim</td>
+<td>challenge</td>
+<td>Investigator Leaf's declaration (Dec 2024 interview): DeVore said it 'would have been better' if he had the NICHD 2022 study at trial; the Order finds this does not meet the statutory defin…</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>C→B</td>
+</tr>
+<tr>
+<td><code>P.feagin</code></td>
+<td>claim</td>
+<td>challenge</td>
+<td>Dr. Feagin (Delft3D-FLOW, actual historic wind/tide/inflow data): Cheng's anchor point 'unlikely'; most probable origin 'south of Point Isabel, around the Albany Bulb'; could not produce tr…</td>
+<td><a href="https://www.scottpetersonappeal.org/uploads/2/4/8/2/24829415/volume_4_-_exhibits_3-7_redacted_[file_stamped]_-_copy_2.pdf">Exh. 3 Feagin</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a>; <a href="https://www.latimes.com/california/story/2025-07-09/why-is-the-innocence-project-trying-to-free-scott-peterson">LA Times 7/9/25</a></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>P.feagin15</code></td>
+<td>claim</td>
+<td>challenge</td>
+<td>Feagin 2015-petition declaration (per Order): bodies could have originated from three locations, one 'at least marginally consistent' with Cheng's; two others also plausible; Cheng's testim…</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>P.cheng_decl</code></td>
+<td>claim</td>
+<td>challenge</td>
+<td>Cheng's declaration (per Order): unknown when bodies started moving, so origin cannot be pinpointed with high probability; bodies could have been placed 'anywhere along the two-mile vector …</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>P.laci_boat</code></td>
+<td>claim</td>
+<td>challenge</td>
+<td>Claim 6: handwriting-expert evidence that Laci wrote an anchor-price note, to show she knew of the boat and undercut secrecy; the Order notes the prosecutor's rebuttal conceded jurors might…</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>P.burglary</code></td>
+<td>claim</td>
+<td>challenge</td>
+<td>Claim that Medina-area burglars (and an orange van) were responsible; DA fact sheet quotes the Order as finding the theory 'speculative, at best'.</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/PetersonFactSheet07.16.26.pdf">DA fact sheet</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>P.hab2025</code></td>
+<td>claim</td>
+<td>challenge</td>
+<td>Third habeas petition, 14 claims incl. actual innocence, filed Aug 4, 2025 in San Mateo Superior Court (replacing claims 2-19 from the Court of Appeal).</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a>; <a href="https://www.scottpetersonappeal.org/appeal-information.html">appeal info (defense-side)</a>; <a href="https://www.stanislaus-da.org/pdf/news/2026/press-release-05-12-2026-SPeterson.pdf">DA press release</a></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>D.order_all</code></td>
+<td>disposition</td>
+<td>disposition</td>
+<td>Judge Elizabeth M. Hill, San Mateo Superior Court, Apr 27, 2026 (Case SC055500A / HC-3201): declined to issue an order to show cause and denied all claims; found barred claims not within th…</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a>; <a href="https://www.stanislaus-da.org/pdf/news/2026/press-release-05-12-2026-SPeterson.pdf">DA press release</a>; <a href="https://www.latimes.com/california/story/2026-04-29/scott-petersons-evidence-appeal-ruling">LA Times 4/29/26</a></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>D.order_doubilet</code></td>
+<td>disposition</td>
+<td>disposition</td>
+<td>Order on Claim 1: not new; Miller bar applies; Doubilet 'merely repeats and elaborates upon the same contested theories that existed at the time of trial'.</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a>; <a href="https://www.latimes.com/california/story/2026-04-29/scott-petersons-evidence-appeal-ruling">LA Times 4/29/26</a></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>D.order_feagin</code></td>
+<td>disposition</td>
+<td>disposition</td>
+<td>Order on Claim 2: Feagin 'reaches the same conclusion in his 2025 declaration as he did in his earlier declaration'; no change of facts; Miller bar applies.</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>C→B</td>
+</tr>
+<tr>
+<td><code>D.order_actual</code></td>
+<td>disposition</td>
+<td>disposition</td>
+<td>Order: the court 'remains unpersuaded that Petitioner has stated a prima facie claim for relief on the basis of actual innocence'; also 'relevant only to an issue already disputed at trial'.</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a>; <a href="https://www.stanislaus-da.org/pdf/news/2026/press-release-05-12-2026-SPeterson.pdf">DA press release</a></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>D.laip</code></td>
+<td>party</td>
+<td>party</td>
+<td>LAIP (Apr 28, 2026): disagrees with the ruling 'on every level', says exculpatory evidence was disregarded as 'inadmissible', intends to file in a higher court.</td>
+<td><a href="https://www.innocencela.org/press/los-angeles-innocence-project-to-appeal-judges-ruling-declining-to-review-new-evidence-supporting-scott-petersens-claim-of-actual-innocence">LAIP release</a></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>D.da</code></td>
+<td>party</td>
+<td>party</td>
+<td>Stanislaus DA (May 12, 2026): ruling shows the arguments were 'recycled, repackaged and rebranded'; the defense team has vowed to challenge the ruling.</td>
+<td><a href="https://www.stanislaus-da.org/pdf/news/2026/press-release-05-12-2026-SPeterson.pdf">DA press release</a></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>O.appeal</code></td>
+<td>open</td>
+<td>open</td>
+<td>Open: no public confirmation found that an appeal/petition from the Apr 27 ruling was actually filed; DA release says a separate Juror 7 matter was pending in the Cal. Supreme Court as of M…</td>
+<td><a href="https://www.stanislaus-da.org/pdf/news/2026/press-release-05-12-2026-SPeterson.pdf">DA press release</a>; <a href="https://www.innocencela.org/press/los-angeles-innocence-project-to-appeal-judges-ruling-declining-to-review-new-evidence-supporting-scott-petersens-claim-of-actual-innocence">LAIP release</a></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>O.no_data</code></td>
+<td>open</td>
+<td>open</td>
+<td>Open: none of Caitlyn's materials contain fetal-biometry, tide/current, or phone-record data; the pass therefore processes claims as text nodes and computes no case numbers.</td>
+<td>none</td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>V.boat_spec</code></td>
+<td>vehicle</td>
+<td>record</td>
+<td>Boat: a 14-foot aluminum fishing boat (sold to Peterson Dec 9, 2002). Make/model 'Gamefisher' (Sears Gamefisher) appears only in advocacy-hosted exhibit lists; not confirmed in a court opin…</td>
+<td><a href="https://pwc-sii.com/CourtDocs/Transcripts/PetersonBruce.htm">Bruce Peterson transcript (advocacy-hosted)</a>; <a href="https://pwc-sii.com/Research/scenes/boat.htm">boat page (advocacy)</a>; <a href="http://pwc-sii.com/CourtDocs/Pexhibits.htm">People's exhibit list (advocacy)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>V.boat_purchase</code></td>
+<td>vehicle</td>
+<td>record</td>
+<td>Purchase: seller advertised after Thanksgiving 2002 (asking $1,500); Peterson arranged to buy Dec 8 and bought Dec 9 (opinion; defense-side site); reported price $1,400 cash (14 $100 bills,…</td>
+<td><a href="https://edition.cnn.com/2003/LAW/11/06/peterson.hearing/index.html">CNN 11/6/03</a>; <a href="https://pwc-sii.com/CourtDocs/Transcripts/PetersonBruce.htm">Bruce Peterson transcript (advocacy-hosted)</a>; <a href="https://pwc-sii.com/Research/scenes/boat.htm">boat page (advocacy)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>V.boat_anchor_origin</code></td>
+<td>vehicle</td>
+<td>record</td>
+<td>Order: the boat was sold without an anchor because the seller wanted to keep his anchor for his next boat (trial testimony, 62 RT 12155).</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>V.boat_towed</code></td>
+<td>vehicle</td>
+<td>record</td>
+<td>Order p.113: trial evidence was that Peterson said he went to the Berkeley Marina to fish with 'the aluminum boat towed by a trailer'; the seller identified photos of how the cover secures …</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>V.trailer_boat</code></td>
+<td>vehicle</td>
+<td>record</td>
+<td>A trailer used to transport the boat is listed as People's Exhibit 300 (advocacy-hosted exhibit list); whether the $1,500 price included the trailer was asked at trial but the answer is not…</td>
+<td><a href="http://pwc-sii.com/CourtDocs/Pexhibits.htm">People's exhibit list (advocacy)</a>; <a href="https://pwc-sii.com/CourtDocs/Transcripts/PetersonBruce.htm">Bruce Peterson transcript (advocacy-hosted)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>V.boat_storage</code></td>
+<td>vehicle</td>
+<td>record</td>
+<td>Boat stored at Peterson's leased company warehouse in Modesto; on Dec 24 he took Det. Brocchini there; Laci visited the warehouse Dec 20 (Order).</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>V.boat_reg_defense</code></td>
+<td>vehicle</td>
+<td>challenge</td>
+<td>Defense-side site: Peterson used his own name and address with the seller, filed with the DMV on 12-9-02 -- vs. the opinion's statement that he 'never registered the boat'. Not reconciled i…</td>
+<td><a href="https://www.scottpetersonappeal.org/scotts-boat.html">scotts-boat (defense-side)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>V.trailer_rings</code></td>
+<td>vehicle</td>
+<td>record</td>
+<td>Defense-side site reports Det. Brocchini testified to 'distinct rings' on the trailer at the warehouse (the prosecution's 'anchor factory' idea); the Order's recital of the prosecution's ar…</td>
+<td><a href="https://www.scottpetersonappeal.org/scotts-boat.html">scotts-boat (defense-side)</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>V.concrete_defense</code></td>
+<td>vehicle</td>
+<td>challenge</td>
+<td>Defense-side account: concrete on the trailer was left from September fence work (competitor and friend saw posts/concrete; 60-lb bags returned unused). The page dates the return 'Nov 1, 20…</td>
+<td><a href="https://www.scottpetersonappeal.org/scotts-boat.html">scotts-boat (defense-side)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>V.truck</code></td>
+<td>vehicle</td>
+<td>record</td>
+<td>Peterson's truck: opinion calls it 'Peterson's truck' (cab: fishing rod, lures receipt; bed: umbrellas/tarp, cement chunks, claw hammer with cement powder; small blood spots he explained as…</td>
+<td><a href="http://www.pwc-sii.com/Research/scenes/pickup.htm">pickup page (advocacy)</a>; <a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>V.jan_vehicles</code></td>
+<td>vehicle</td>
+<td>record</td>
+<td>Opinion: January marina trips in different vehicles: gray Subaru (Jan 5), red Honda (Jan 6), white pickup (Jan 9), Laci's Land Rover (Jan 26), rented Dodge Dakota (Jan 27); Jan 29 he sold '…</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>V.mercedes</code></td>
+<td>vehicle</td>
+<td>record</td>
+<td>Apr 12, 2003: bought a car in his mother's name for $3,600 cash (opinion). A used Mercedes-Benz per AP; '1984 Mercedes-Benz 500SEC, maroon' from advocacy-hosted pages (one reproduces a Cour…</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://www.recordnet.com/story/news/2004/10/26/peterson-s-parents-take-stand/50684390007/">AP via Record 10/26/04</a>; <a href="https://pwc-sii.com/Timeline/arrest.htm">arrest page (advocacy)</a>; <a href="http://pwc-sii.com/Media/car.htm">Court TV list (advocacy-hosted)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>V.truck_sold</code></td>
+<td>vehicle</td>
+<td>challenge</td>
+<td>Defense explanations: (opinion) using his mother's name was at her suggestion, to avoid impound; (AP) another son was going to buy Peterson's pickup. (Only the AP pickup-sale point was read…</td>
+<td><a href="https://www.recordnet.com/story/news/2004/10/26/peterson-s-parents-take-stand/50684390007/">AP via Record 10/26/04</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>TA.truck_dec24</code></td>
+<td>tarp</td>
+<td>record</td>
+<td>Dec 24 evening: Det. Brocchini saw 'large patio umbrellas and a tarp in the truck bed' (opinion); Modesto Bee: a blue tarp wrapped around umbrellas, against the tailgate; Peterson said he m…</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://www.modbee.com/news/local/crime/scott-peterson-case/peterson-preliminary-trial/article3096554.html">Modesto Bee prelim</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>TA.two_items</code></td>
+<td>tarp</td>
+<td>record</td>
+<td>Order p.113 wording: 'Both the cover and the blue tarp were observed by police in the bed of Petitioner's truck on the night he reported Laci Peterson missing'; an advocacy-hosted summary o…</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a>; <a href="https://pwc-sii.com/Timeline/Prelim.htm">prelim timeline (advocacy)</a></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>TA.moved</code></td>
+<td>tarp</td>
+<td>record</td>
+<td>Three days later (search warrant, Dec 27) the umbrellas were in the back yard (Modesto Bee); police found the boat cover and a blue tarp in backyard sheds (opinion).</td>
+<td><a href="https://www.modbee.com/news/local/crime/scott-peterson-case/peterson-preliminary-trial/article3096554.html">Modesto Bee prelim</a>; <a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="http://pwc-consulting.blogspot.com/2012/01/december-27th-search-warrant-results.html">advocacy blog</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>TA.cover_gas</code></td>
+<td>tarp</td>
+<td>record</td>
+<td>Boat cover found under a leaking gas blower; Order: witnesses testified to a wet stain and a gas odor so strong it was aired over a fence before transport; criminalist noted lingering odor.…</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a>; <a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://pwc-sii.com/Research/scenes/covena/cover.htm">boat-cover page (advocacy)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>TA.cover_tests</code></td>
+<td>tarp</td>
+<td>record</td>
+<td>Order: lack of blood, urine or feces on the boat cover 'was presented at trial and not discovered after trial'; cover seized and forensically tested before trial.</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a>; <a href="https://pwc-sii.com/Research/scenes/covena/cover.htm">boat-cover page (advocacy)</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>TA.theory</code></td>
+<td>tarp</td>
+<td>record</td>
+<td>Prosecution theory (opinion): Laci's body wrapped in a tarp in the truck bed, covered with the umbrellas, driven to the warehouse and moved to the boat; later the boat cover put under a lea…</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a></td>
+<td>B→B</td>
+</tr>
+<tr>
+<td><code>TA.cover_boat_use</code></td>
+<td>tarp</td>
+<td>record</td>
+<td>Prosecution argument that the boat cover concealed the body on the drive to the marina; Order: 'a reasonable inference from the admitted trial evidence' (seller: boat sold with a cover).</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>P.claim12</code></td>
+<td>claim</td>
+<td>challenge</td>
+<td>Claim 12 (2025 petition): prosecutor's boat-cover argument was false; Peterson's declaration says he did not use the cover driving to the marina; also tie-down loop condition, red paint/woo…</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>D.order_claim12</code></td>
+<td>disposition</td>
+<td>disposition</td>
+<td>Order on Claim 12: procedurally barred by the Dixon rule; the facts pled are not 'new evidence' (known or available at trial); on the merits no prima facie showing.</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>C→C</td>
+</tr>
+<tr>
+<td><code>G.berkeley_marina</code></td>
+<td>overlay_space</td>
+<td>context</td>
+<td>Berkeley Marina (launch point; Dec 24 parking receipt, 12:54 pm)</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">Census TIGER</a>; <a href="https://www.openstreetmap.org/copyright">OSM</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>—→B</td>
+</tr>
+<tr>
+<td><code>G.brooks_area</code></td>
+<td>overlay_space</td>
+<td>context</td>
+<td>Brooks Island area (Peterson's reported fishing area; Cheng's southern-tip estimate)</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">Census TIGER</a>; <a href="https://www.openstreetmap.org/copyright">OSM</a></td>
+<td>—→B</td>
+</tr>
+<tr>
+<td><code>G.laci_recovery</code></td>
+<td>overlay_space</td>
+<td>context</td>
+<td>Point Isabel (Laci's remains, Apr 14, 2003)</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">Census TIGER</a>; <a href="https://www.latimes.com/california/story/2025-07-09/why-is-the-innocence-project-trying-to-free-scott-peterson">LA Times 7/9/25</a>; <a href="https://www.openstreetmap.org/copyright">OSM</a>; <a href="https://www.scottpetersonappeal.org/uploads/2/4/8/2/24829415/volume_4_-_exhibits_3-7_redacted_[file_stamped]_-_copy_2.pdf">Exh. 3 Feagin</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>—→B</td>
+</tr>
+<tr>
+<td><code>G.conner_recovery</code></td>
+<td>overlay_space</td>
+<td>context</td>
+<td>East shore ~1 mile from Brooks Island's southern tip (Conner, Apr 13, 2003); precise point not given</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">Census TIGER</a>; <a href="https://www.latimes.com/california/story/2025-07-09/why-is-the-innocence-project-trying-to-free-scott-peterson">LA Times 7/9/25</a>; <a href="https://www.openstreetmap.org/copyright">OSM</a>; <a href="https://www.scottpetersonappeal.org/uploads/2/4/8/2/24829415/volume_4_-_exhibits_3-7_redacted_[file_stamped]_-_copy_2.pdf">Exh. 3 Feagin</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>—→B</td>
+</tr>
+<tr>
+<td><code>G.cheng_path</code></td>
+<td>overlay_space</td>
+<td>context</td>
+<td>Cheng schematic path: anchor point between Brooks Island and the marina, migrating to the recovery sites</td>
+<td><a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">Census TIGER</a>; <a href="https://www.openstreetmap.org/copyright">OSM</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>—→B</td>
+</tr>
+<tr>
+<td><code>G.feagin_origin</code></td>
+<td>overlay_space</td>
+<td>context</td>
+<td>Feagin: most probable origin south of Point Isabel / Albany Bulb; counter-clockwise flow</td>
+<td><a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">Census TIGER</a>; <a href="https://www.latimes.com/california/story/2025-07-09/why-is-the-innocence-project-trying-to-free-scott-peterson">LA Times 7/9/25</a>; <a href="https://www.openstreetmap.org/copyright">OSM</a>; <a href="https://www.scottpetersonappeal.org/uploads/2/4/8/2/24829415/volume_4_-_exhibits_3-7_redacted_[file_stamped]_-_copy_2.pdf">Exh. 3 Feagin</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>—→B</td>
+</tr>
+<tr>
+<td><code>G.warehouse</code></td>
+<td>overlay_space</td>
+<td>context</td>
+<td>Peterson's leased warehouse, Modesto (about 90 miles from the marina) -- OFF the Bay map</td>
+<td><a href="http://pwc-sii.com/CourtDocs/Pexhibits.htm">People's exhibit list (advocacy)</a>; <a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://pwc-sii.com/CourtDocs/Transcripts/PetersonBruce.htm">Bruce Peterson transcript (advocacy-hosted)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://www.scottpetersonappeal.org/scotts-boat.html">scotts-boat (defense-side)</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/PetersonFactSheet07.16.26.pdf">DA fact sheet</a></td>
+<td>—→B</td>
+</tr>
+<tr>
+<td><code>G.home</code></td>
+<td>overlay_space</td>
+<td>context</td>
+<td>Peterson residence, Modesto -- OFF the Bay map</td>
+<td><a href="http://pwc-consulting.blogspot.com/2012/01/december-27th-search-warrant-results.html">advocacy blog</a>; <a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://pwc-sii.com/Research/scenes/covena/cover.htm">boat-cover page (advocacy)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://www.modbee.com/news/local/crime/scott-peterson-case/peterson-preliminary-trial/article3096554.html">Modesto Bee prelim</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>—→B</td>
+</tr>
+<tr>
+<td><code>TL.w1_nov19_dec9</code></td>
+<td>overlay_time</td>
+<td>context</td>
+<td>Nov 19 - Dec 9, 2002</td>
+<td><a href="http://www.pwc-sii.com/Research/Amber/AmberTimeline.htm">Frey timeline (advocacy-hosted)</a>; <a href="https://edition.cnn.com/2003/LAW/11/06/peterson.hearing/index.html">CNN 11/6/03</a>; <a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://pwc-sii.com/CourtDocs/Transcripts/PetersonBruce.htm">Bruce Peterson transcript (advocacy-hosted)</a>; <a href="https://pwc-sii.com/Research/scenes/boat.htm">boat page (advocacy)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>—→B</td>
+</tr>
+<tr>
+<td><code>TL.w2_dec20_24</code></td>
+<td>overlay_time</td>
+<td>context</td>
+<td>Dec 20 - 25, 2002</td>
+<td><a href="http://www.pwc-sii.com/Research/scenes/pickup.htm">pickup page (advocacy)</a>; <a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://pwc-sii.com/Timeline/Prelim.htm">prelim timeline (advocacy)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://www.modbee.com/news/local/crime/scott-peterson-case/peterson-preliminary-trial/article3096554.html">Modesto Bee prelim</a>; <a href="https://www.scottpetersonappeal.org/uploads/2/4/8/2/24829415/volume_1_-_exhibits_1-2_redacted_[file_stamped]_-_copy_2.pdf">Exh. 1 Doubilet</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>—→B</td>
+</tr>
+<tr>
+<td><code>TL.w3_dec26_31</code></td>
+<td>overlay_time</td>
+<td>context</td>
+<td>Dec 26 - 31, 2002</td>
+<td><a href="http://pwc-consulting.blogspot.com/2012/01/december-27th-search-warrant-results.html">advocacy blog</a>; <a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://pwc-sii.com/CourtDocs/Exhibits/P-195D.htm">P-195D (advocacy-hosted)</a>; <a href="https://pwc-sii.com/Research/scenes/covena/cover.htm">boat-cover page (advocacy)</a>; <a href="https://scottpetersonappeal.org/uploads/2/4/8/2/24829415/petersonhabeas.pdf">2015 petition (advocacy-hosted)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://www.cbsnews.com/news/tale-of-the-peterson-tapes/">CBS Peterson tapes</a>; <a href="https://www.cnn.com/2004/LAW/08/11/peterson.ctv/index.html">CNN 8/11/04</a>; <a href="https://www.modbee.com/news/local/crime/scott-peterson-case/peterson-preliminary-trial/article3096554.html">Modesto Bee prelim</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>—→B</td>
+</tr>
+<tr>
+<td><code>TL.w4_jan2003</code></td>
+<td>overlay_time</td>
+<td>context</td>
+<td>Jan 2003</td>
+<td><a href="http://www.pwc-sii.com/Research/Amber/AmberTimeline.htm">Frey timeline (advocacy-hosted)</a>; <a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://www.cbsnews.com/news/peterson-tapes-amber-grills-scott/">CBS Amber grills</a></td>
+<td>—→B</td>
+</tr>
+<tr>
+<td><code>TL.w5_apr2003</code></td>
+<td>overlay_time</td>
+<td>context</td>
+<td>Apr 2003</td>
+<td><a href="http://pwc-sii.com/Media/car.htm">Court TV list (advocacy-hosted)</a>; <a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://pwc-sii.com/Timeline/arrest.htm">arrest page (advocacy)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://www.recordnet.com/story/news/2004/10/26/peterson-s-parents-take-stand/50684390007/">AP via Record 10/26/04</a></td>
+<td>—→B</td>
+</tr>
+<tr>
+<td><code>TL.w6_trial2004</code></td>
+<td>overlay_time</td>
+<td>context</td>
+<td>Mar 2004 - Dec 2004 (trial)</td>
+<td><a href="http://www.pwc-sii.com/Research/Amber/AmberTimeline.htm">Frey timeline (advocacy-hosted)</a>; <a href="https://law.justia.com/cases/california/supreme-court/2020/s132449.html">Justia (Cal. Sup. Ct. 2020)</a>; <a href="https://scottpetersonappeal.org/uploads/2/4/8/2/24829415/petersonhabeas.pdf">2015 petition (advocacy-hosted)</a>; <a href="https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/2022-08/S132449.pdf">Cal. Sup. Ct. PDF</a>; <a href="https://www.cbsnews.com/news/peterson-tapes-amber-grills-scott/">CBS Amber grills</a>; <a href="https://www.recordnet.com/story/news/2004/10/26/peterson-s-parents-take-stand/50684390007/">AP via Record 10/26/04</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a></td>
+<td>—→B</td>
+</tr>
+<tr>
+<td><code>TL.w7_2015_2020</code></td>
+<td>overlay_time</td>
+<td>context</td>
+<td>Nov 2015 - Oct 2020 (first petition, opinion)</td>
+<td><a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/PetersonFactSheet07.16.26.pdf">DA fact sheet</a></td>
+<td>—→B</td>
+</tr>
+<tr>
+<td><code>TL.w8_2025_2026</code></td>
+<td>overlay_time</td>
+<td>context</td>
+<td>Aug 2025 - Apr 2026 (third petition, Order)</td>
+<td><a href="https://www.innocencela.org/press/los-angeles-innocence-project-to-appeal-judges-ruling-declining-to-review-new-evidence-supporting-scott-petersens-claim-of-actual-innocence">LAIP release</a>; <a href="https://www.latimes.com/california/story/2025-07-09/why-is-the-innocence-project-trying-to-free-scott-peterson">LA Times 7/9/25</a>; <a href="https://www.latimes.com/california/story/2026-04-29/scott-petersons-evidence-appeal-ruling">LA Times 4/29/26</a>; <a href="https://www.scottpetersonappeal.org/appeal-information.html">appeal info (defense-side)</a>; <a href="https://www.scottpetersonappeal.org/uploads/2/4/8/2/24829415/volume_1_-_exhibits_1-2_redacted_[file_stamped]_-_copy_2.pdf">Exh. 1 Doubilet</a>; <a href="https://www.scottpetersonappeal.org/uploads/2/4/8/2/24829415/volume_4_-_exhibits_3-7_redacted_[file_stamped]_-_copy_2.pdf">Exh. 3 Feagin</a>; <a href="https://www.stanislaus-da.org/pdf/news/2026/press-release-05-12-2026-SPeterson.pdf">DA press release</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/Judge_Hill%27s_Order_Denying_Third_Habeas_Petition_04.27.26.pdf">Hill Order (DA-hosted PDF)</a>; <a href="https://www.stanislaus-da.org/pdf/statements/peterson_2026/PetersonFactSheet07.16.26.pdf">DA fact sheet</a></td>
+<td>—→B</td>
+</tr>
+</tbody>
+</table></body></html>
