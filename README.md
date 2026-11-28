@@ -40,3 +40,4 @@ Court opinions, orders, exhibits, news reports, and open map / bathymetry data a
 - The 3-D lattice positions used in v2 were constructed for this modeling run; the stock Oroboro mesh code defines charges and connections, not geographic coordinates.
 - v3 was stopped and should not be treated as a finished path-trace.
 - Nothing in this repository is a legal argument, a finding of fact, or a conclusion about guilt or innocence.
+- The v4 run-matrix JSON is stored as shards under `v4-sandbox-current/data/sandbox_runs/` because the single 6.99 MB file exceeded the connector upload limit.

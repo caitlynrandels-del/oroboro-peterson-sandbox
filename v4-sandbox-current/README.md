@@ -29,7 +29,7 @@ A private shared-conversation notes file (`grok_share_method.md`) was excluded a
 
 - `data/sandbox_analysis.json` — analysis of the run matrix
 - `data/sandbox_recursion.json` — recombination / equivalence results
-- `data/sandbox_runs.json` — full run-matrix output (large JSON)
+- `data/sandbox_runs/` — full run-matrix output, split into 10 shards (`part-01.json` … `part-10.json`) plus `index.json`. The original single 6.99 MB `sandbox_runs.json` exceeded the GitHub connector payload limit (HTTP 413) and is not stored as one file. A short README in that folder shows how to merge the shards. The local original was not changed.
 - `figs/` — SVG-wrapped figures and `view.html`
 
 ## Reading the result
