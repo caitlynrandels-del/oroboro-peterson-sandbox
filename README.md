@@ -41,8 +41,3 @@ Court opinions, orders, exhibits, news reports, and open map / bathymetry data a
 - v3 was stopped and should not be treated as a finished path-trace.
 - Nothing in this repository is a legal argument, a finding of fact, or a conclusion about guilt or innocence.
 - The v4 run-matrix JSON is stored as shards under `v4-sandbox-current/data/sandbox_runs/` because the single 6.99 MB file exceeded the connector upload limit.
-
-## Copyright / License
-Copyright (c) 2026 Caitlyn Connor Randels. All rights reserved.
-
-Viewing and interacting with the site at https://ccrandels.com/ is permitted. Copying, modifying, redistributing, or reusing the code, design, data, or concepts (including Oroboro, Orb logic, Unified System, and RMF) without written permission is prohibited.
